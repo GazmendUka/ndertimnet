@@ -10,13 +10,11 @@ export default function NdertimMitrovice() {
       <Helmet>
         <meta name="robots" content="index, follow" />
 
-        <title>
-          Kompani ndërtimi në Mitrovicë | Ndërtim dhe renovim cilësor
-        </title>
+        <title>Kompani ndërtimi në Mitrovicë | Kërko oferta | Ndertimnet</title>
 
         <meta
           name="description"
-          content="Gjej kompani ndërtimi në Mitrovicë për ndërtim shtëpish, renovim dhe projekte të ndryshme. Publiko projektin dhe merr oferta nga profesionistë të verifikuar."
+          content="Kërkoni kompani ndërtimi në Mitrovicë për ndërtim shtëpie, izolim termik ose renovim? Përshkruani projektin dhe krahasoni ofertat që merrni në Ndertimnet."
         />
 
         <link
@@ -25,10 +23,10 @@ export default function NdertimMitrovice() {
         />
 
         {/* Open Graph */}
-        <meta property="og:title" content="Ndërtim në Mitrovicë | Ndertimnet" />
+        <meta property="og:title" content="Kompani ndërtimi në Mitrovicë | Kërko oferta | Ndertimnet" />
         <meta
           property="og:description"
-          content="Gjej kompani ndërtimi në Mitrovicë dhe krahaso oferta për projektin tënd."
+          content="Kërkoni kompani ndërtimi në Mitrovicë për ndërtim shtëpie, izolim termik ose renovim? Përshkruani projektin dhe krahasoni ofertat që merrni në Ndertimnet."
         />
         <meta
           property="og:url"
@@ -41,46 +39,40 @@ export default function NdertimMitrovice() {
 
         {/* HERO */}
         <h1 className="text-4xl md:text-5xl font-bold mb-6">
-          Kompani ndërtimi në Mitrovicë
+          Gjeni kompani ndërtimi në Mitrovicë
         </h1>
 
         <p className="text-lg text-gray-600 mb-8 max-w-2xl">
-          Po kërkoni kompani ndërtimi në Mitrovicë për ndërtim shtëpie apo
-          renovim banese? Ndertimnet ju ndihmon të gjeni profesionistë të
-          besueshëm dhe të verifikuar në zonën tuaj.
+          Po planifikoni ndërtim shtëpie, izolim termik ose renovim në Mitrovicë? Paraqiteni kërkesën në Ndertimnet. Kompanitë që interesohen për projektin mund të dërgojnë oferta, të cilat i krahasoni para se të vendosni.
         </p>
 
         {/* CTA */}
         <Link
           to="/nis-projektin"
-          className="inline-block bg-orange-500 text-white px-8 py-4 rounded-xl font-semibold hover:bg-orange-600 transition"
+          className="inline-block bg-slate-900 text-white px-8 py-4 rounded-xl font-semibold hover:bg-slate-800 transition"
         >
-          Publiko projekt
+          Fillo projektin falas
         </Link>
+        <p className="mt-3 text-sm text-gray-600">
+          Publikimi është falas gjatë ofertës hyrëse. Çmimi dhe zbritja shfaqen para dërgimit.
+          {" "}Ofertat varen nga interesi i kompanive.
+        </p>
+
 
         {/* ================= CONTENT ================= */}
         <div className="mt-16 space-y-6 text-gray-700">
 
           {/* SECTION 1 */}
-          <h2 className="text-2xl font-semibold">
-            Ndërtim dhe renovim në Mitrovicë
-          </h2>
-
-          <p>
-            Mitrovica është një nga qytetet kryesore në veri të Kosovës, me një
-            treg ndërtimi që fokusohet kryesisht në ndërtimin e shtëpive
-            familjare, renovime dhe projekte lokale. Kërkesa për kompani të
-            besueshme mbetet e lartë, sidomos për projekte afatgjata dhe cilësore.
-          </p>
-
-          <p>
-            Zgjedhja e një kompanie ndërtimi me përvojë është thelbësore për të
-            siguruar që projekti juaj të realizohet sipas standardeve dhe në kohë.
-          </p>
+          <h2 className="text-2xl font-semibold">Si të kërkoni një ofertë ndërtimi në Mitrovicë?</h2>
+          <p>Për ndërtim shtëpie, shpjegoni sipërfaqen, gjendjen e terrenit, mundësinë e qasjes për automjete dhe fazën e projektit. Për renovim, përshkruani nëse kërkoni izolim, punime të brendshme apo instalime.</p>
+          <p>Çmimi ndryshon sipas terrenit, gjendjes së objektit, materialeve, transportit dhe fushës së punimeve. Për punë në disa faza, kërkoni afat dhe çmim të ndarë për secilën.</p>
+          <Link to="/nis-projektin" className="inline-block rounded-xl bg-slate-900 px-6 py-3 font-semibold text-white hover:bg-slate-800">
+            Fillo kërkesën për ofertë
+          </Link>
 
           {/* SECTION 2 */}
           <h2 className="text-2xl font-semibold">
-            Çfarë shërbimesh ofrohen në Mitrovicë?
+            Çfarë punimesh mund të kërkoni në Mitrovicë?
           </h2>
 
           <ul className="list-disc pl-6 space-y-2">
@@ -92,21 +84,12 @@ export default function NdertimMitrovice() {
           </ul>
 
           {/* SECTION 3 */}
-          <h2 className="text-2xl font-semibold">
-            Si të gjeni ndërtues në Mitrovicë?
-          </h2>
-
-          <p>
-            Me Ndertimnet, ju mund të publikoni projektin tuaj dhe të merrni
-            oferta nga kompani ndërtimi që operojnë në Mitrovicë. Kjo ju lejon të
-            krahasoni ofertat dhe të zgjidhni zgjidhjen më të përshtatshme për
-            nevojat tuaja.
-          </p>
-
-          <p>
-            Platforma jonë ju ndihmon të shmangni rreziqet dhe të merrni vendime
-            të informuara.
-          </p>
+          <h2 className="text-2xl font-semibold">Si funksionon Ndertimnet?</h2>
+          <ol className="list-decimal pl-6 space-y-2">
+            <li>Përshkruani projektin dhe zgjidhni qytetin përkatës.</li>
+            <li>Krijoni llogarinë ose kyçuni, plotësoni të dhënat dhe dërgojeni kërkesën për shqyrtim.</li>
+            <li>Kompanitë e interesuara mund t'ju dërgojnë oferta. Krahasoni punimet, çmimet dhe kushtet; ju vendosni si të vazhdoni.</li>
+          </ol>
 
           {/* SECTION 4 */}
           <h2 className="text-2xl font-semibold">
@@ -114,8 +97,7 @@ export default function NdertimMitrovice() {
           </h2>
 
           <p>
-            Kompanitë ndërtimore operojnë në të gjithë rajonin e Mitrovicës,
-            përfshirë:
+            Nëse projekti ndodhet në një nga këto zona ose në rrethinë, përmendni vendndodhjen në përshkrim. Disponueshmëria e kompanive varet nga projekti.
           </p>
 
           <ul className="list-disc pl-6 space-y-2">
@@ -131,10 +113,9 @@ export default function NdertimMitrovice() {
           </h2>
 
           <ul className="list-disc pl-6 space-y-2">
-            <li>Kompani të verifikuara dhe të besueshme</li>
-            <li>Krahasim i ofertave në një vend</li>
-            <li>Kursim kohe dhe reduktim i rrezikut</li>
-            <li>Proces i thjeshtë dhe transparent</li>
+            <li>Paraqiteni projektin në një kërkesë të vetme.</li>
+            <li>Krahasoni ofertat që merrni, përfshirë materialet, punën dhe afatin.</li>
+            <li>Vendosni vetë nëse dhe me cilën kompani dëshironi të vazhdoni.</li>
           </ul>
 
           {/* INTERNAL LINKS */}
@@ -146,17 +127,25 @@ export default function NdertimMitrovice() {
 
             <div className="flex flex-wrap gap-4 text-sm">
 
-              <Link to="/renovime" className="text-orange-500 hover:underline">
+              <Link to="/renovime" className="text-orange-700 underline hover:text-orange-900">
                 Renovime
               </Link>
 
-              <Link to="/elektricist" className="text-orange-500 hover:underline">
+              <Link to="/elektricist" className="text-orange-700 underline hover:text-orange-900">
                 Elektricist
               </Link>
 
-              <Link to="/renovim-banjo" className="text-orange-500 hover:underline">
-                Renovim banjo
+              <Link to="/renovim-banjo" className="text-orange-700 underline hover:text-orange-900">
+                Renovim i banjos
               </Link>
+              <Link to="/cati" className="text-orange-700 underline hover:text-orange-900">
+                Ndërtim dhe riparim çatie
+              </Link>
+
+              <Link to="/fasada" className="text-orange-700 underline hover:text-orange-900">
+                Fasadë dhe izolim
+              </Link>
+
 
             </div>
 
@@ -168,9 +157,9 @@ export default function NdertimMitrovice() {
         <div className="mt-16 text-center">
           <Link
             to="/nis-projektin"
-            className="bg-orange-500 text-white px-8 py-4 rounded-xl text-lg font-semibold"
+            className="inline-block bg-slate-900 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-slate-800"
           >
-            Filloni tani – Merr oferta për projektin tuaj
+            Fillo projektin falas
           </Link>
         </div>
 

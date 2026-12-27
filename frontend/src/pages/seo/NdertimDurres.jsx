@@ -11,13 +11,11 @@ export default function NdertimDurres() {
       <Helmet>
         <meta name="robots" content="index, follow" />
 
-        <title>
-          Kompani ndërtimi në Durrës | Ndërtim dhe renovim pranë detit
-        </title>
+        <title>Kompani ndërtimi në Durrës | Kërko oferta | Ndertimnet</title>
 
         <meta
           name="description"
-          content="Gjej kompani ndërtimi në Durrës për vila, apartamente dhe renovime. Publiko projektin dhe merr oferta nga profesionistë të verifikuar."
+          content="Kërkoni kompani ndërtimi në Durrës për renovim apartamenti, ndërtim shtëpie ose punim fasade? Përshkruani projektin dhe krahasoni ofertat që merrni në Ndertimnet."
         />
 
         <link
@@ -26,10 +24,10 @@ export default function NdertimDurres() {
         />
 
         {/* Open Graph */}
-        <meta property="og:title" content="Ndërtim në Durrës | Ndertimnet" />
+        <meta property="og:title" content="Kompani ndërtimi në Durrës | Kërko oferta | Ndertimnet" />
         <meta
           property="og:description"
-          content="Gjej kompani ndërtimi në Durrës dhe merr oferta për projektin tënd pranë detit."
+          content="Kërkoni kompani ndërtimi në Durrës për renovim apartamenti, ndërtim shtëpie ose punim fasade? Përshkruani projektin dhe krahasoni ofertat që merrni në Ndertimnet."
         />
         <meta
           property="og:url"
@@ -42,47 +40,40 @@ export default function NdertimDurres() {
 
         {/* HERO */}
         <h1 className="text-4xl md:text-5xl font-bold mb-6">
-          Kompani ndërtimi në Durrës
+          Gjeni kompani ndërtimi në Durrës
         </h1>
 
         <p className="text-lg text-gray-600 mb-8 max-w-2xl">
-          Po kërkoni kompani ndërtimi në Durrës për ndërtim apo renovim?
-          Ndertimnet ju ndihmon të gjeni profesionistë të verifikuar për
-          projekte banimi dhe turistike pranë detit.
+          Po planifikoni renovim apartamenti, ndërtim shtëpie ose punim fasade në Durrës? Paraqiteni kërkesën në Ndertimnet. Kompanitë që interesohen për projektin mund të dërgojnë oferta, të cilat i krahasoni para se të vendosni.
         </p>
 
         {/* CTA */}
         <Link
           to="/nis-projektin"
-          className="inline-block bg-orange-500 text-white px-8 py-4 rounded-xl font-semibold hover:bg-orange-600 transition"
+          className="inline-block bg-slate-900 text-white px-8 py-4 rounded-xl font-semibold hover:bg-slate-800 transition"
         >
-          Publiko projekt
+          Fillo projektin falas
         </Link>
+        <p className="mt-3 text-sm text-gray-600">
+          Publikimi është falas gjatë ofertës hyrëse. Çmimi dhe zbritja shfaqen para dërgimit.
+          {" "}Ofertat varen nga interesi i kompanive.
+        </p>
+
 
         {/* ================= CONTENT ================= */}
         <div className="mt-16 space-y-6 text-gray-700">
 
           {/* SECTION 1 */}
-          <h2 className="text-2xl font-semibold">
-            Ndërtim dhe renovim në Durrës
-          </h2>
-
-          <p>
-            Durrësi është një nga qytetet më të rëndësishme bregdetare në
-            Shqipëri dhe një nga zonat me rritjen më të shpejtë në sektorin e
-            ndërtimit. Investimet në apartamente pushimi, vila dhe struktura
-            turistike kanë rritur kërkesën për kompani ndërtimi profesionale.
-          </p>
-
-          <p>
-            Ndërtimi pranë detit kërkon ekspertizë specifike, sidomos për
-            materialet dhe izolimin, për të garantuar qëndrueshmëri dhe cilësi
-            afatgjatë.
-          </p>
+          <h2 className="text-2xl font-semibold">Si të kërkoni një ofertë ndërtimi në Durrës?</h2>
+          <p>Nëse objekti ndodhet pranë detit, përshkruani lagështinë, dëmtimet ekzistuese dhe ekspozimin e fasadës ndaj motit. Për apartamente pushimi tregoni kur mund të punohet dhe nëse është e nevojshme të përfundojë para sezonit.</p>
+          <p>Çmimi varet nga gjendja e objektit, materialet e nevojshme, qasja për transport dhe afati. Kërkoni specifikimet e materialeve dhe sqarim për punimet me lagështi.</p>
+          <Link to="/nis-projektin" className="inline-block rounded-xl bg-slate-900 px-6 py-3 font-semibold text-white hover:bg-slate-800">
+            Fillo kërkesën për ofertë
+          </Link>
 
           {/* SECTION 2 */}
           <h2 className="text-2xl font-semibold">
-            Çfarë projektesh realizohen në Durrës?
+            Çfarë punimesh mund të kërkoni në Durrës?
           </h2>
 
           <ul className="list-disc pl-6 space-y-2">
@@ -94,19 +85,11 @@ export default function NdertimDurres() {
           </ul>
 
           {/* SECTION 3 */}
-          <h2 className="text-2xl font-semibold">
-            Si funksionon Ndertimnet?
-          </h2>
-
-          <p>
-            Me Ndertimnet, procesi i gjetjes së një kompanie ndërtimi në Durrës
-            bëhet shumë më i thjeshtë dhe transparent:
-          </p>
-
+          <h2 className="text-2xl font-semibold">Si funksionon Ndertimnet?</h2>
           <ol className="list-decimal pl-6 space-y-2">
-            <li>Publikoni projektin tuaj online</li>
-            <li>Merrni oferta nga kompani të interesuara</li>
-            <li>Krahasoni dhe zgjidhni ofertën më të mirë</li>
+            <li>Përshkruani projektin dhe zgjidhni qytetin përkatës.</li>
+            <li>Krijoni llogarinë ose kyçuni, plotësoni të dhënat dhe dërgojeni kërkesën për shqyrtim.</li>
+            <li>Kompanitë e interesuara mund t'ju dërgojnë oferta. Krahasoni punimet, çmimet dhe kushtet; ju vendosni si të vazhdoni.</li>
           </ol>
 
           {/* SECTION 4 */}
@@ -115,7 +98,7 @@ export default function NdertimDurres() {
           </h2>
 
           <p>
-            Kompanitë ndërtimore operojnë në të gjitha zonat kryesore si:
+            Nëse projekti ndodhet në një nga këto zona ose në rrethinë, përmendni vendndodhjen në përshkrim. Disponueshmëria e kompanive varet nga projekti.
           </p>
 
           <ul className="list-disc pl-6 space-y-2">
@@ -131,10 +114,9 @@ export default function NdertimDurres() {
           </h2>
 
           <ul className="list-disc pl-6 space-y-2">
-            <li>Kompani të verifikuara dhe me eksperiencë</li>
-            <li>Mundësi për të krahasuar oferta reale</li>
-            <li>Kurseni kohë dhe shmangni rrezikun</li>
-            <li>Platformë e thjeshtë dhe transparente</li>
+            <li>Paraqiteni projektin në një kërkesë të vetme.</li>
+            <li>Krahasoni ofertat që merrni, përfshirë materialet, punën dhe afatin.</li>
+            <li>Vendosni vetë nëse dhe me cilën kompani dëshironi të vazhdoni.</li>
           </ul>
 
           {/* INTERNAL LINKS */}
@@ -146,17 +128,25 @@ export default function NdertimDurres() {
 
             <div className="flex flex-wrap gap-4 text-sm">
 
-              <Link to="/renovime" className="text-orange-500 hover:underline">
+              <Link to="/renovime" className="text-orange-700 underline hover:text-orange-900">
                 Renovime
               </Link>
 
-              <Link to="/elektricist" className="text-orange-500 hover:underline">
+              <Link to="/elektricist" className="text-orange-700 underline hover:text-orange-900">
                 Elektricist
               </Link>
 
-              <Link to="/renovim-banjo" className="text-orange-500 hover:underline">
-                Renovim banjo
+              <Link to="/renovim-banjo" className="text-orange-700 underline hover:text-orange-900">
+                Renovim i banjos
               </Link>
+              <Link to="/cati" className="text-orange-700 underline hover:text-orange-900">
+                Ndërtim dhe riparim çatie
+              </Link>
+
+              <Link to="/fasada" className="text-orange-700 underline hover:text-orange-900">
+                Fasadë dhe izolim
+              </Link>
+
 
             </div>
 
@@ -168,9 +158,9 @@ export default function NdertimDurres() {
         <div className="mt-16 text-center">
           <Link
             to="/nis-projektin"
-            className="bg-orange-500 text-white px-8 py-4 rounded-xl text-lg font-semibold"
+            className="inline-block bg-slate-900 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-slate-800"
           >
-            Filloni tani – Publikoni projektin tuaj
+            Fillo projektin falas
           </Link>
         </div>
 

@@ -15,11 +15,11 @@ export default function RenovimBanjo() {
       <Helmet>
         <html lang="sq" />
 
-        <title>Renovim banjo në Shqipëri dhe Kosovë | Ndertimnet</title>
+        <title>Renovim banjo në Kosovë dhe Shqipëri | Oferta | Ndertimnet</title>
 
         <meta
           name="description"
-          content="Gjej kompani për renovim banjo. Pllaka, instalime, hidroizolim dhe rifinitura për banjo moderne."
+          content="Planifikon renovim banjoje, pllaka, instalime apo hidroizolim? Përshkruaj projektin në Ndertimnet dhe krahaso ofertat që merr."
         />
 
         <meta
@@ -44,13 +44,11 @@ export default function RenovimBanjo() {
               </div>
 
               <h1 className="mt-6 text-4xl font-bold tracking-tight">
-                Renovim banjo moderne dhe funksionale
+                Renovo banjon: krahaso oferta për punimet
               </h1>
 
               <p className="mt-6 text-lg text-slate-600">
-                Banja është një nga hapësirat më të rëndësishme në shtëpi.
-                Një renovim i mirë rrit komoditetin, funksionalitetin dhe
-                vlerën e pronës.
+                Po mendon të rinovosh banjon nga fillimi apo të ndërrosh vetëm pllakat dhe pajisjet? Përshkruaj projektin në Ndertimnet dhe krahaso ofertat e kompanive të interesuara në Kosovë e Shqipëri.
               </p>
 
               <div className="mt-8 flex gap-4">
@@ -58,11 +56,32 @@ export default function RenovimBanjo() {
                   to="/nis-projektin"
                   className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
                 >
-                  Publiko projektin
+                  Fillo projektin falas
                 </Link>
               </div>
+              <p className="mt-3 text-sm text-slate-600">
+                Publikimi është falas gjatë ofertës hyrëse. Çmimi dhe zbritja shfaqen para dërgimit.
+                {" "}Ofertat varen nga interesi i kompanive.
+              </p>
             </div>
           </div>
+        </section>
+
+        {/* PROJECT PREPARATION */}
+        <section className="max-w-5xl mx-auto px-6 py-10" aria-label="Përgatit kërkesën për ofertë">
+          <h2 className="text-2xl font-bold">Çfarë të përfshish në kërkesën për ofertë?</h2>
+          <p className="mt-4 leading-7 text-slate-700">
+            Shëno sipërfaqen e banjos, çfarë duhet të hiqet, nëse ndryshon pozicioni i dushit ose lavamanit dhe çfarë pajisjesh e materialesh do të përfshihen. Jep afatin e dëshiruar dhe nëse banja duhet të mbetet në përdorim.
+          </p>
+          <h3 className="mt-6 text-lg font-semibold">Si funksionon Ndertimnet?</h3>
+          <ol className="mt-3 list-decimal space-y-2 pl-6 text-slate-700">
+            <li>Përshkruaj projektin dhe zgjidh qytetin.</li>
+            <li>Krijo llogarinë ose kyçu, plotëso të dhënat dhe dërgo kërkesën për shqyrtim.</li>
+            <li>Kompanitë e interesuara mund të dërgojnë oferta; krahasoji dhe vendos vetë.</li>
+          </ol>
+          <Link to="/nis-projektin" className="mt-5 inline-block rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800">
+            Fillo kërkesën për ofertë
+          </Link>
         </section>
 
         {/* INTRO */}
@@ -151,9 +170,9 @@ export default function RenovimBanjo() {
 
             <div className="grid md:grid-cols-3 gap-6 mt-10">
               {[
-                "Gjej profesionistë të besueshëm",
-                "Krahaso oferta dhe çmime",
-                "Kursen kohë dhe përpjekje",
+                "Një kërkesë për projektin tënd",
+                "Krahaso ofertat që merr",
+                "Ti vendos nëse do të vazhdosh",
               ].map((item) => (
                 <div key={item} className="p-6 bg-slate-50 rounded-xl">
                   <ShieldCheck className="h-6 w-6 mb-2" />
@@ -170,19 +189,14 @@ export default function RenovimBanjo() {
 
           <div className="flex flex-wrap gap-4">
             {[
-              "/ndertime",
-              "/renovime",
-              "/renovim-banjo",
-              "/renovim-kuzhine",
-              "/elektricist",
-              "/fasada",
-              "/lyerje",
-              "/cati",
-              "/pllakashtrues",
-              "/dysheme",
-            ].map((path) => (
-              <Link key={path} to={path} className="text-blue-600">
-                {path.replace("/", "")}
+              ["/renovime", "Renovim shtëpie dhe banese"],
+              ["/pllakashtrues", "Vendosje pllakash"],
+              ["/elektricist", "Instalime elektrike"],
+              ["/dysheme", "Dysheme dhe parket"],
+              ["/ndertim/prishtine", "Kompani ndërtimi në Prishtinë"],
+            ].map(([path, label]) => (
+              <Link key={path} to={path} className="text-blue-700 underline hover:text-blue-900">
+                {label}
               </Link>
             ))}
           </div>
@@ -198,20 +212,20 @@ export default function RenovimBanjo() {
 
             <div className="mt-10 space-y-6">
               <div>
-                <h4 className="font-semibold">
+                <h3 className="font-semibold">
                   Sa kushton renovimi i banjos?
-                </h4>
+                </h3>
                 <p className="text-slate-600">
-                  Çmimi varet nga madhësia dhe materialet.
+                  Çmimi varet nga sipërfaqja, prishja, hidroizolimi, instalimet hidraulike e elektrike, pllakat dhe pajisjet sanitare. Kërko ofertë të ndarë për punën, materialet, largimin e mbetjeve dhe përfundimet.
                 </p>
               </div>
 
               <div>
-                <h4 className="font-semibold">
-                  Sa zgjat renovimi?
-                </h4>
+                <h3 className="font-semibold">
+                  A duhet të porosis pajisjet sanitare përpara ofertës?
+                </h3>
                 <p className="text-slate-600">
-                  Nga disa ditë deri në disa javë.
+                  Jo patjetër. Trego preferencat dhe nëse dëshiron që kompania t’i furnizojë. Kjo ndihmon të krahasosh ofertat me të njëjtën listë punimesh.
                 </p>
               </div>
             </div>
@@ -230,7 +244,7 @@ export default function RenovimBanjo() {
                 to="/nis-projektin"
                 className="inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
               >
-                Publiko projektin
+                Fillo projektin falas
               </Link>
             </div>
           </div>

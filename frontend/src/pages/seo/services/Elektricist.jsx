@@ -15,11 +15,11 @@ export default function ElektricistPage() {
       <Helmet>
         <html lang="sq" />
 
-        <title>Elektricist në Shqipëri dhe Kosovë | Ndertimnet</title>
+        <title>Elektricist në Kosovë dhe Shqipëri | Kërko oferta | Ndertimnet</title>
 
         <meta
           name="description"
-          content="Gjej elektricist për instalime dhe riparime elektrike. Publiko projektin dhe lidhu me profesionistë për punime elektrike në shtëpi dhe objekte."
+          content="Kërko elektricist për instalime, ndriçim ose riparime në Kosovë e Shqipëri. Përshkruaj punën në Ndertimnet dhe krahaso ofertat që merr."
         />
 
         <meta
@@ -44,13 +44,11 @@ export default function ElektricistPage() {
               </div>
 
               <h1 className="mt-6 text-4xl font-bold tracking-tight">
-                Elektricist për instalime dhe riparime
+                Gjej elektricist për instalime dhe riparime
               </h1>
 
               <p className="mt-6 text-lg text-slate-600">
-                Instalimet elektrike janë ndër elementët më kritikë të çdo
-                ndërtese. Një sistem i sigurt dhe i realizuar mirë garanton
-                funksionim korrekt, kursim energjie dhe siguri për banorët.
+                Ke nevojë për instalim të ri elektrik, ndriçim, riparim apo kontroll të instalimeve? Përshkruaj punën dhe qytetin në Ndertimnet; elektricistët e interesuar mund të dërgojnë oferta për të krahasuar.
               </p>
 
               <div className="mt-8 flex gap-4">
@@ -58,11 +56,32 @@ export default function ElektricistPage() {
                   to="/nis-projektin"
                   className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
                 >
-                  Publiko projektin
+                  Fillo projektin falas
                 </Link>
               </div>
+              <p className="mt-3 text-sm text-slate-600">
+                Publikimi është falas gjatë ofertës hyrëse. Çmimi dhe zbritja shfaqen para dërgimit.
+                {" "}Ofertat varen nga interesi i kompanive.
+              </p>
             </div>
           </div>
+        </section>
+
+        {/* PROJECT PREPARATION */}
+        <section className="max-w-5xl mx-auto px-6 py-10" aria-label="Përgatit kërkesën për ofertë">
+          <h2 className="text-2xl font-bold">Çfarë të përfshish në kërkesën për ofertë?</h2>
+          <p className="mt-4 leading-7 text-slate-700">
+            Përshkruaj problemin ose instalimin që planifikon, numrin e dhomave/pikave elektrike, nëse objekti është i banuar dhe afatin e dëshiruar. Nëse dyshon për rrezik elektrik, mos prek instalimin dhe kontakto një profesionist urgjentisht.
+          </p>
+          <h3 className="mt-6 text-lg font-semibold">Si funksionon Ndertimnet?</h3>
+          <ol className="mt-3 list-decimal space-y-2 pl-6 text-slate-700">
+            <li>Përshkruaj projektin dhe zgjidh qytetin.</li>
+            <li>Krijo llogarinë ose kyçu, plotëso të dhënat dhe dërgo kërkesën për shqyrtim.</li>
+            <li>Kompanitë e interesuara mund të dërgojnë oferta; krahasoji dhe vendos vetë.</li>
+          </ol>
+          <Link to="/nis-projektin" className="mt-5 inline-block rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800">
+            Fillo kërkesën për ofertë
+          </Link>
         </section>
 
         {/* INTRO */}
@@ -154,9 +173,9 @@ export default function ElektricistPage() {
 
             <div className="grid md:grid-cols-3 gap-6 mt-10">
               {[
-                "Krahaso kompani dhe oferta",
-                "Gjej profesionistë të besueshëm",
-                "Kursen kohë dhe përpjekje",
+                "Krahaso ofertat që merr",
+                "Një kërkesë për projektin tënd",
+                "Ti vendos nëse do të vazhdosh",
               ].map((item) => (
                 <div key={item} className="p-6 bg-slate-50 rounded-xl">
                   <ShieldCheck className="h-6 w-6 mb-2" />
@@ -173,19 +192,14 @@ export default function ElektricistPage() {
 
           <div className="flex flex-wrap gap-4">
             {[
-              "/ndertime",
-              "/renovime",
-              "/renovim-banjo",
-              "/renovim-kuzhine",
-              "/elektricist",
-              "/fasada",
-              "/lyerje",
-              "/cati",
-              "/pllakashtrues",
-              "/dysheme",
-            ].map((path) => (
-              <Link key={path} to={path} className="text-blue-600">
-                {path.replace("/", "")}
+              ["/renovime", "Renovim shtëpie dhe banese"],
+              ["/renovim-banjo", "Renovim i banjos"],
+              ["/renovim-kuzhine", "Renovim i kuzhinës"],
+              ["/ndertime", "Ndërtim shtëpie dhe objektesh"],
+              ["/ndertim/prishtine", "Kompani ndërtimi në Prishtinë"],
+            ].map(([path, label]) => (
+              <Link key={path} to={path} className="text-blue-700 underline hover:text-blue-900">
+                {label}
               </Link>
             ))}
           </div>
@@ -201,20 +215,20 @@ export default function ElektricistPage() {
 
             <div className="mt-10 space-y-6">
               <div>
-                <h4 className="font-semibold">
+                <h3 className="font-semibold">
                   Sa kushton një elektricist?
-                </h4>
+                </h3>
                 <p className="text-slate-600">
-                  Çmimi varet nga lloji i punës dhe kompleksiteti.
+                  Çmimi varet nga lloji dhe numri i pikave elektrike, gjendja e instalimit, materialet dhe nevoja për hapje muri ose kontroll. Krahaso nëse oferta përfshin transportin, materialet, punën dhe testimin e instalimit.
                 </p>
               </div>
 
               <div>
-                <h4 className="font-semibold">
-                  A janë instalimet e vjetra të rrezikshme?
-                </h4>
+                <h3 className="font-semibold">
+                  A mund ta përdor Ndertimnet për një ndërhyrje urgjente?
+                </h3>
                 <p className="text-slate-600">
-                  Po, instalimet e vjetra mund të jenë të pasigurta.
+                  Platforma nuk është shërbim emergjence. Në rast rreziku të menjëhershëm kërko ndihmë urgjente nga një profesionist ose shërbimet përkatëse; mos prit ofertat online.
                 </p>
               </div>
             </div>
@@ -233,7 +247,7 @@ export default function ElektricistPage() {
                 to="/nis-projektin"
                 className="inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
               >
-                Publiko projektin
+                Fillo projektin falas
               </Link>
             </div>
           </div>
