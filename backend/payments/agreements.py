@@ -1,5 +1,14 @@
 """Versioned monthly terms; previous signed copies are immutable."""
-VERSION = "2026-10-05-standard-pro-v1"
+from .pricing import (SUBSCRIPTION_INTRODUCTORY_UNTIL, SUBSCRIPTION_REGULAR_FROM,
+                      SUBSCRIPTION_PRICING_TIMEZONE)
+
+VERSION = "2026-12-27-standard-pro-v2"
+
+
+def date_sq(day):
+    months = ("janar", "shkurt", "mars", "prill", "maj", "qershor",
+              "korrik", "gusht", "shtator", "tetor", "nëntor", "dhjetor")
+    return f"{day.day} {months[day.month - 1]} {day.year}"
 
 
 def agreement_text(company, plan):
@@ -7,11 +16,15 @@ def agreement_text(company, plan):
 Versioni: {VERSION}
 Kompania: {company.company_name}
 Plani: {plan.name}; {plan.offers_per_month} oferta në muaj.
-Çmimi hyrës: {plan.monthly_price} EUR/muaj deri më 31 dhjetor 2026.
+Çmimi hyrës: {plan.monthly_price} EUR/muaj deri më {date_sq(SUBSCRIPTION_INTRODUCTORY_UNTIL)}.
 Çmimi i rregullt: {plan.regular_price} EUR/muaj nga rinovimi i parë më ose pas
-1 janarit 2027 (zona kohore Europe/Stockholm), edhe për abonentët ekzistues.
+datës {date_sq(SUBSCRIPTION_REGULAR_FROM)} (zona kohore {SUBSCRIPTION_PRICING_TIMEZONE}), edhe për abonentët ekzistues.
 
 Periudha fillon me pagesën e parë të konfirmuar dhe rinovohet çdo muaj.
+Për abonimet e reja, çmimi i rregullt zbatohet që në pagesën e parë nëse
+porosia në bankë krijohet më ose pas datës {date_sq(SUBSCRIPTION_REGULAR_FROM)}.
+Çmimi i pagesës së parë përcaktohet kur hapni pagesën në bankë dhe ruhet
+për porosinë e krijuar; pagesa e konfirmuar nuk ndryshohet.
 Ofertat e papërdorura nuk barten. Nuk ka pagesë për lead, ofertë ose bisedë.
 Leximi dhe përgatitja e ofertave janë falas. Kontaktet dhe biseda hapen pasi
 oferta nënshkruhet dhe dërgohet. Rishikimet nuk konsumojnë një ofertë tjetër.

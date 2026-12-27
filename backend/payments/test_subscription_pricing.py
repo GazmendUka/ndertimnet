@@ -11,7 +11,7 @@ from payments.pricing import get_subscription_plan
 from payments.agreements import VERSION
 
 
-@override_settings(RAIACCEPT_MERCHANT_ACCOUNT_ID='merchant', RAIACCEPT_SANDBOX_USERNAME='test', RAIACCEPT_SANDBOX_PASSWORD='test')
+@override_settings(RAIACCEPT_MERCHANT_ACCOUNT_ID='merchant', RAIACCEPT_SANDBOX_USERNAME='test', RAIACCEPT_SANDBOX_PASSWORD='test', RAIACCEPT_MODE='sandbox')
 class SubscriptionPricingTests(BillingFixture, APITestCase):
     def sub(self, code='standard', start=None):
         plan = get_subscription_plan(code)
@@ -27,13 +27,24 @@ class SubscriptionPricingTests(BillingFixture, APITestCase):
         return self.client.post(f'/api/offers/{self.offer.pk}/sign/', {'personal_number': '1234'})
 
     def test_catalog_prices_and_stockholm_midnight(self):
-        before = datetime(2026, 12, 31, 22, 59, tzinfo=utc.utc)
-        after = datetime(2026, 12, 31, 23, 0, tzinfo=utc.utc)
+        # Stockholm and Kosovo are UTC+2 at the March/April boundary.
+        before = datetime(2027, 3, 31, 21, 59, 59, tzinfo=utc.utc)
+        after = datetime(2027, 3, 31, 22, 0, tzinfo=utc.utc)
+        old_deadline = datetime(2027, 1, 1, 0, tzinfo=utc.utc)
         for code, intro, regular in [('standard', '29.00', '49.00'), ('pro', '59.00', '79.00')]:
             plan = get_subscription_plan(code)
+            self.assertEqual(plan.price_at(old_deadline), Decimal(intro))
             self.assertEqual(plan.price_at(before), Decimal(intro))
             self.assertEqual(plan.price_at(after), Decimal(regular))
-        data = self.client.get('/api/billing/catalog/').data
+        for clock, prices in ((before, ['29.00', '59.00']), (after, ['49.00', '79.00'])):
+            with patch('payments.pricing.timezone.now', return_value=clock):
+                data = self.client.get('/api/billing/catalog/').data
+            self.assertEqual([p['monthly_price'] for p in data['plans']], prices)
+            self.assertEqual(data['introductory_until'], '2027-03-31')
+            self.assertEqual(data['regular_from'], '2027-04-01')
+            self.assertEqual(data['pricing_timezone'], 'Europe/Stockholm')
+            self.assertEqual(data['offer_pack']['price'], '19.95')
+            self.assertEqual(data['offer_pack']['offers'], 3)
         self.assertEqual([p['offers'] for p in data['plans']], [10, 30])
         self.assertEqual(data['notice_months'], 0)
         self.assertFalse(data['offer']['per_offer_payment'])
@@ -75,7 +86,12 @@ class SubscriptionPricingTests(BillingFixture, APITestCase):
         first = sub.periods.get(number=0).charge
         self.assertEqual(first.amount, Decimal('29.00'))
         ensure_periods(sub, datetime(2027, 1, 15, 12, tzinfo=utc.utc))
-        self.assertEqual(sub.periods.get(number=1).charge.amount, Decimal('49.00'))
+        self.assertEqual(sub.periods.get(number=1).charge.amount, Decimal('29.00'))
+        ensure_periods(sub, datetime(2027, 3, 15, 12, tzinfo=utc.utc))
+        self.assertEqual(sub.periods.get(number=3).charge.amount, Decimal('29.00'))
+        ensure_periods(sub, datetime(2027, 4, 15, 12, tzinfo=utc.utc))
+        self.assertEqual(sub.periods.get(number=4).charge.amount, Decimal('49.00'))
+        self.assertEqual(sub.periods.get(number=3).charge.amount, Decimal('29.00'))
         first.refresh_from_db()
         self.assertEqual(first.amount, Decimal('29.00'))
         self.assertEqual(first.status, 'paid')
@@ -127,12 +143,18 @@ class SubscriptionPricingTests(BillingFixture, APITestCase):
         self.company.refresh_from_db()
         self.assertEqual(self.company.free_offers_remaining, 2)
 
+    @patch('payments.pricing.timezone.now', return_value=datetime(2027, 2, 1, 12, tzinfo=utc.utc))
     @patch('payments.billing_views.create_checkout', return_value={'order_id': 'new-order', 'payment_url': 'https://bank.test/checkout'})
-    def test_subscribe_uses_server_price_and_new_terms(self, bank):
+    def test_subscribe_uses_server_price_and_new_terms(self, bank, clock):
         result = self.client.post('/api/billing/subscribe/', {'plan': 'pro', 'signer_name': 'Test Person', 'terms_version': VERSION, 'accept_notice': True, 'platform': 'web', 'amount': '0.01'}, format='json')
         self.assertEqual(result.status_code, 202)
         self.assertEqual(result.data['charge']['amount'], '59.00')
-        self.assertIn('Pa afat detyrues', BillingSubscription.objects.get().agreement.text)
+        agreement = BillingSubscription.objects.get().agreement
+        self.assertIn('Pa afat detyrues', agreement.text)
+        self.assertIn('31 mars 2027', agreement.text)
+        self.assertIn('1 prill 2027', agreement.text)
+        self.assertEqual(agreement.version, VERSION)
+        self.assertEqual(bank.call_args.args[0]['invoice']['amount'], 59.0)
 
     def test_migration_preserves_paid_history_and_increases_future_quota(self):
         from importlib import import_module
@@ -165,13 +187,103 @@ class SubscriptionPricingTests(BillingFixture, APITestCase):
 
     @patch('payments.billing_views.create_checkout', return_value={'order_id': 'boundary-order', 'payment_url': 'https://bank.test/checkout'})
     def test_unstarted_checkout_reprices_after_introductory_deadline(self, bank):
-        before = datetime(2026, 12, 31, 12, tzinfo=utc.utc)
-        after = datetime(2027, 1, 1, 12, tzinfo=utc.utc)
+        before = datetime(2027, 3, 31, 21, 59, tzinfo=utc.utc)
+        after = datetime(2027, 3, 31, 22, 0, tzinfo=utc.utc)
         with patch('payments.billing.timezone.now', return_value=before):
             sub = self.sub()
         charge = sub.periods.get().charge
         self.assertEqual(charge.amount, Decimal('29.00'))
         with patch('payments.billing_views.timezone.now', return_value=after):
+            overview = self.client.get('/api/billing/subscription/').data
+            self.assertEqual(overview['overview']['next_payment_amount'], '49.00')
+            self.assertEqual(overview['subscription']['periods'][0]['charge']['amount'], '49.00')
+            self.assertEqual(self.client.get('/api/billing/history/').data[0]['amount'], '49.00')
             result = self.client.post(f'/api/billing/{charge.pk}/checkout/', {'platform': 'web'}, format='json')
         self.assertEqual(result.status_code, 202)
         self.assertEqual(result.data['charge']['amount'], '49.00')
+        self.assertEqual(bank.call_args.args[0]['invoice']['amount'], 49.0)
+        charge.refresh_from_db()
+        self.assertEqual(charge.amount, Decimal('49.00'))
+        self.assertEqual(charge.checkouts.get().amount, charge.amount)
+
+    @patch('payments.billing_views.get_transaction_details')
+    @patch('payments.billing_views.create_checkout', return_value={'order_id': 'march-order', 'payment_url': 'https://bank.test/checkout'})
+    def test_open_checkout_keeps_quoted_price_through_april_and_settles(self, bank, details):
+        before = datetime(2027, 3, 31, 21, 59, tzinfo=utc.utc)
+        after = datetime(2027, 3, 31, 22, 0, tzinfo=utc.utc)
+        body = {'plan': 'pro', 'platform': 'web', 'accept_notice': True,
+                'signer_name': 'Test Person', 'terms_version': VERSION}
+        with patch('payments.billing_views.timezone.now', return_value=before):
+            first = self.client.post('/api/billing/subscribe/', body, format='json')
+        self.assertEqual(first.status_code, 202)
+        self.assertEqual(first.data['charge']['amount'], '59.00')
+        self.assertEqual(bank.call_args.args[0]['invoice']['amount'], 59.0)
+        charge = PlatformCharge.objects.get(pk=first.data['charge']['id'])
+        attempt = charge.checkouts.get()
+        details.return_value = {'merchant': {'merchantAccountId': 'merchant'}, 'transaction': {
+            'transactionId': 'tx-boundary', 'transactionType': 'PURCHASE',
+            'transactionAmount': '59.00', 'transactionCurrency': 'EUR',
+            'isProduction': False, 'statusCode': '0000', 'status': 'PAID'}}
+        with patch('payments.billing_views.timezone.now', return_value=after):
+            overview = self.client.get('/api/billing/subscription/').data
+            self.assertEqual(overview['overview']['next_payment_amount'], '59.00')
+            self.assertEqual(overview['subscription']['monthly_price'], '59.00')
+            self.assertEqual(self.client.get('/api/billing/history/').data[0]['amount'], '59.00')
+            retry = self.client.post(f'/api/billing/{charge.pk}/checkout/', {'platform': 'web'}, format='json')
+            self.assertEqual(retry.status_code, 202)
+            self.assertEqual(retry.data['payment_url'], first.data['payment_url'])
+            self.assertEqual(retry.data['charge']['amount'], '59.00')
+            self.assertEqual(bank.call_count, 1)
+            notified = self.client.post('/api/billing/notify/', {'order': {'orderIdentification': attempt.order_id},
+                'transaction': {'transactionId': 'tx-boundary'}}, format='json')
+            self.assertEqual(notified.status_code, 200, notified.data)
+            # Duplicate notifications cannot alter the payment or grant more quota.
+            self.assertEqual(self.client.post('/api/billing/notify/', {'order': {'orderIdentification': attempt.order_id},
+                'transaction': {'transactionId': 'tx-boundary'}}, format='json').status_code, 200)
+            overview = self.client.get('/api/billing/subscription/').data
+            self.assertEqual(overview['overview']['monthly_offers_remaining'], 30)
+            self.assertEqual(overview['overview']['next_payment_amount'], '79.00')
+        charge.refresh_from_db()
+        attempt.refresh_from_db()
+        self.assertEqual(charge.status, 'paid')
+        self.assertEqual(attempt.status, 'paid')
+        self.assertEqual(charge.amount, Decimal('59.00'))
+        self.assertEqual(attempt.amount, charge.amount)
+        self.assertEqual(charge.checkouts.count(), 1)
+        self.assertEqual(charge.period.subscription.started_at, after)
+
+    @patch('payments.billing_views.create_checkout', return_value={'order_id': 'april-order', 'payment_url': 'https://bank.test/checkout'})
+    def test_new_subscription_after_cutoff_uses_regular_price(self, bank):
+        after = datetime(2027, 3, 31, 22, 0, tzinfo=utc.utc)
+        body = {'plan': 'pro', 'platform': 'web', 'accept_notice': True,
+                'signer_name': 'Test Person', 'terms_version': VERSION}
+        with patch('payments.billing_views.timezone.now', return_value=after):
+            # Reject an explicitly outdated agreement rather than record it as v2.
+            rejected = self.client.post('/api/billing/subscribe/', {**body, 'terms_version': '2026-10-05-standard-pro-v1'}, format='json')
+            self.assertEqual(rejected.status_code, 400)
+            result = self.client.post('/api/billing/subscribe/', body, format='json')
+        self.assertEqual(result.status_code, 202)
+        self.assertEqual(result.data['charge']['amount'], '79.00')
+        self.assertEqual(bank.call_args.args[0]['invoice']['amount'], 79.0)
+
+    @patch('payments.billing_views.create_checkout', return_value={'order_id': 'retry-order', 'payment_url': 'https://bank.test/retry'})
+    def test_terminal_first_checkout_retry_keeps_original_quote(self, bank):
+        before = datetime(2027, 3, 31, 21, 59, tzinfo=utc.utc)
+        after = datetime(2027, 3, 31, 22, 0, tzinfo=utc.utc)
+        with patch('payments.billing.timezone.now', return_value=before):
+            sub = self.sub()
+        charge = sub.periods.get().charge
+        # A previous bank-verified terminal order retains its quote, but it no
+        # longer blocks a new checkout. Never mutate the old attempt's amount.
+        charge.status = 'canceled'
+        charge.save(update_fields=['status'])
+        old = PlatformCheckout.objects.create(charge=charge, amount=charge.amount, status='canceled', order_id='old-order')
+        with patch('payments.billing_views.timezone.now', return_value=after):
+            result = self.client.post(f'/api/billing/{charge.pk}/checkout/', {'platform': 'web'}, format='json')
+        self.assertEqual(result.status_code, 202)
+        self.assertEqual(result.data['charge']['amount'], '29.00')
+        self.assertEqual(bank.call_args.args[0]['invoice']['amount'], 29.0)
+        old.refresh_from_db()
+        self.assertEqual(old.amount, Decimal('29.00'))
+        self.assertEqual(charge.checkouts.count(), 2)
+        self.assertEqual(charge.checkouts.get(order_id='retry-order').amount, old.amount)

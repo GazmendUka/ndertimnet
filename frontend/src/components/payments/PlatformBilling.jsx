@@ -7,6 +7,16 @@ import { OfferAllowanceSummary } from "./CompanyOfferAllowance";
 const errorText = (e) => e.response?.data?.detail || "Nuk mund të ngarkohen të dhënat e pagesës. Provoni përsëri.";
 const statusLabel = (s) => ({ paid: "Paguar", pending: "Në pritje", failed: "Dështoi", canceled: "Anuluar", refunded: "Rimbursuar" }[s] || s);
 const date = (v) => v ? new Date(v).toLocaleDateString("sq-AL") : "Pas pagesës së parë";
+// Catalog dates are calendar dates in the pricing timezone, never browser-local instants.
+const pricingMonths = ["janar", "shkurt", "mars", "prill", "maj", "qershor",
+  "korrik", "gusht", "shtator", "tetor", "nëntor", "dhjetor"];
+const pricingDate = (v) => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || "");
+  if (!match) return null;
+  const [, year, month, day] = match;
+  const name = pricingMonths[Number(month) - 1];
+  return name && Number(day) >= 1 && Number(day) <= 31 ? `${Number(day)} ${name} ${year}` : null;
+};
 
 export function ListingPrice() {
   const [price, setPrice] = useState(null);
@@ -29,7 +39,7 @@ export function PricingPlans({ catalog, onSelect, disabled = false }) {
     <p className="mt-3 font-semibold">{plan.offers} oferta{plan.one_time ? " pa afat skadimi" : " në muaj"}</p>
     <div className="flex-1 space-y-2 mt-2 mb-4">
     <p>{plan.one_time ? "Pagesë e vetme. Pa abonim automatik." : "Pagesë mujore. Pa afat detyrues."}</p>
-    {Number(plan.monthly_price) < Number(plan.regular_price) && <details className="text-sm"><summary className="cursor-pointer underline">Çmimi hyrës dhe rinovimi</summary><p>Çmim hyrës deri më 31 dhjetor 2026. Çmimi i rregullt: {plan.regular_price} €/muaj nga rinovimi i parë më ose pas 1 janarit 2027, edhe për abonentët ekzistues.</p></details>}
+    {Number(plan.monthly_price) < Number(plan.regular_price) && <details className="text-sm"><summary className="cursor-pointer underline">Çmimi hyrës dhe rinovimi</summary><p>Çmim hyrës{pricingDate(catalog?.introductory_until) ? ` deri më ${pricingDate(catalog.introductory_until)}` : ""}. Çmimi i rregullt: {plan.regular_price} €/muaj nga rinovimi i parë {pricingDate(catalog?.regular_from) ? `më ose pas datës ${pricingDate(catalog.regular_from)}` : "pas përfundimit të ofertës hyrëse"}, edhe për abonentët ekzistues.</p></details>}
     <p className="text-sm mt-2">{plan.one_time ? "Ofertat e blera mbeten derisa t’i përdorni." : "Ofertat e papërdorura nuk barten."} Kontaktet dhe biseda hapen pasi dërgoni ofertën.</p>
     </div>
     {onSelect === null ? null : onSelect ? <button type="button" disabled={disabled} onClick={() => onSelect(plan)} className="premium-btn btn-dark mt-auto self-start disabled:opacity-50">Zgjidh {plan.name}</button> : <Link className="premium-btn btn-dark mt-4" to="/register/company">Regjistro kompaninë</Link>}
