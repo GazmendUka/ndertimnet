@@ -10,13 +10,11 @@ export default function NdertimPrizren() {
       <Helmet>
         <meta name="robots" content="index, follow" />
 
-        <title>
-          Kompani ndërtimi në Prizren | Ndërtim dhe renovim me cilësi
-        </title>
+        <title>Kompani ndërtimi në Prizren | Kërko oferta | Ndertimnet</title>
 
         <meta
           name="description"
-          content="Gjej kompani ndërtimi në Prizren për ndërtim dhe renovim banesash. Merr oferta nga profesionistë të verifikuar dhe krahaso çmimet."
+          content="Kërkoni kompani ndërtimi në Prizren për renovim shtëpie, riparim çatie ose ndërtim? Përshkruani projektin dhe krahasoni ofertat që merrni në Ndertimnet."
         />
 
         <link
@@ -25,10 +23,10 @@ export default function NdertimPrizren() {
         />
 
         {/* Open Graph */}
-        <meta property="og:title" content="Ndërtim në Prizren | Ndertimnet" />
+        <meta property="og:title" content="Kompani ndërtimi në Prizren | Kërko oferta | Ndertimnet" />
         <meta
           property="og:description"
-          content="Gjej kompani ndërtimi në Prizren dhe realizo projektin tënd me profesionistë lokalë."
+          content="Kërkoni kompani ndërtimi në Prizren për renovim shtëpie, riparim çatie ose ndërtim? Përshkruani projektin dhe krahasoni ofertat që merrni në Ndertimnet."
         />
         <meta
           property="og:url"
@@ -41,47 +39,40 @@ export default function NdertimPrizren() {
 
         {/* HERO */}
         <h1 className="text-4xl md:text-5xl font-bold mb-6">
-          Kompani ndërtimi në Prizren
+          Gjeni kompani ndërtimi në Prizren
         </h1>
 
         <p className="text-lg text-gray-600 mb-8 max-w-2xl">
-          Po kërkoni kompani ndërtimi në Prizren për renovim apo ndërtim?
-          Ndertimnet ju ndihmon të gjeni profesionistë të besueshëm për projekte
-          moderne dhe tradicionale.
+          Po planifikoni renovim shtëpie, riparim çatie ose ndërtim në Prizren? Paraqiteni kërkesën në Ndertimnet. Kompanitë që interesohen për projektin mund të dërgojnë oferta, të cilat i krahasoni para se të vendosni.
         </p>
 
         {/* CTA */}
         <Link
           to="/nis-projektin"
-          className="inline-block bg-orange-500 text-white px-8 py-4 rounded-xl font-semibold hover:bg-orange-600 transition"
+          className="inline-block bg-slate-900 text-white px-8 py-4 rounded-xl font-semibold hover:bg-slate-800 transition"
         >
-          Publiko projekt
+          Fillo projektin falas
         </Link>
+        <p className="mt-3 text-sm text-gray-600">
+          Publikimi është falas gjatë ofertës hyrëse. Çmimi dhe zbritja shfaqen para dërgimit.
+          {" "}Ofertat varen nga interesi i kompanive.
+        </p>
+
 
         {/* ================= CONTENT ================= */}
         <div className="mt-16 space-y-6 text-gray-700">
 
           {/* SECTION 1 */}
-          <h2 className="text-2xl font-semibold">
-            Ndërtim dhe renovim në Prizren
-          </h2>
-
-          <p>
-            Prizreni është një nga qytetet më të bukura dhe historike në Kosovë,
-            me një arkitekturë unike dhe trashëgimi kulturore të pasur. Kjo e bën
-            renovimin dhe ndërtimin në këtë qytet një proces që kërkon kujdes të
-            veçantë dhe respekt për stilin ekzistues.
-          </p>
-
-          <p>
-            Shumë projekte në Prizren fokusohen në renovimin e banesave ekzistuese
-            duke ruajtur karakterin tradicional, ndërsa njëkohësisht integrojnë
-            elemente moderne për komoditet.
-          </p>
+          <h2 className="text-2xl font-semibold">Si të kërkoni një ofertë ndërtimi në Prizren?</h2>
+          <p>Nëse rinovoni një objekt të vjetër ose tradicional, tregoni gjendjen e mureve, çatisë dhe elementeve që dëshironi të ruani. Për punime në objekte historike, informohuni paraprakisht për kërkesat për dokumentacion dhe leje nga specialistët ose autoritetet përkatëse.</p>
+          <p>Në ofertë kërkoni ndarje të punimeve të riparimit nga ato të reja dhe sqarim për materialet që duhet të përputhen me objektin ekzistues.</p>
+          <Link to="/nis-projektin" className="inline-block rounded-xl bg-slate-900 px-6 py-3 font-semibold text-white hover:bg-slate-800">
+            Fillo kërkesën për ofertë
+          </Link>
 
           {/* SECTION 2 */}
           <h2 className="text-2xl font-semibold">
-            Çfarë shërbimesh ofrohen në Prizren?
+            Çfarë punimesh mund të kërkoni në Prizren?
           </h2>
 
           <ul className="list-disc pl-6 space-y-2">
@@ -93,19 +84,12 @@ export default function NdertimPrizren() {
           </ul>
 
           {/* SECTION 3 */}
-          <h2 className="text-2xl font-semibold">
-            Si të gjeni ndërtues në Prizren?
-          </h2>
-
-          <p>
-            Me Ndertimnet, ju mund të publikoni projektin tuaj dhe të merrni
-            oferta nga kompani ndërtimi në Prizren. Kjo ju ndihmon të krahasoni
-            çmimet dhe cilësinë e shërbimeve përpara se të merrni vendimin tuaj.
-          </p>
-
-          <p>
-            Platforma ju jep transparencë dhe kontroll të plotë mbi projektin tuaj.
-          </p>
+          <h2 className="text-2xl font-semibold">Si funksionon Ndertimnet?</h2>
+          <ol className="list-decimal pl-6 space-y-2">
+            <li>Përshkruani projektin dhe zgjidhni qytetin përkatës.</li>
+            <li>Krijoni llogarinë ose kyçuni, plotësoni të dhënat dhe dërgojeni kërkesën për shqyrtim.</li>
+            <li>Kompanitë e interesuara mund t'ju dërgojnë oferta. Krahasoni punimet, çmimet dhe kushtet; ju vendosni si të vazhdoni.</li>
+          </ol>
 
           {/* SECTION 4 */}
           <h2 className="text-2xl font-semibold">
@@ -113,8 +97,7 @@ export default function NdertimPrizren() {
           </h2>
 
           <p>
-            Kompanitë ndërtimore operojnë në të gjitha zonat e qytetit dhe
-            rrethinës, përfshirë:
+            Nëse projekti ndodhet në një nga këto zona ose në rrethinë, përmendni vendndodhjen në përshkrim. Disponueshmëria e kompanive varet nga projekti.
           </p>
 
           <ul className="list-disc pl-6 space-y-2">
@@ -131,10 +114,9 @@ export default function NdertimPrizren() {
           </h2>
 
           <ul className="list-disc pl-6 space-y-2">
-            <li>Kompani të verifikuara dhe me përvojë</li>
-            <li>Krahasim i ofertave në një vend</li>
-            <li>Kursim kohe dhe shmangie e rreziqeve</li>
-            <li>Proces i thjeshtë dhe transparent</li>
+            <li>Paraqiteni projektin në një kërkesë të vetme.</li>
+            <li>Krahasoni ofertat që merrni, përfshirë materialet, punën dhe afatin.</li>
+            <li>Vendosni vetë nëse dhe me cilën kompani dëshironi të vazhdoni.</li>
           </ul>
 
           {/* INTERNAL LINKS */}
@@ -146,17 +128,25 @@ export default function NdertimPrizren() {
 
             <div className="flex flex-wrap gap-4 text-sm">
 
-              <Link to="/renovime" className="text-orange-500 hover:underline">
+              <Link to="/renovime" className="text-orange-700 underline hover:text-orange-900">
                 Renovime
               </Link>
 
-              <Link to="/elektricist" className="text-orange-500 hover:underline">
+              <Link to="/elektricist" className="text-orange-700 underline hover:text-orange-900">
                 Elektricist
               </Link>
 
-              <Link to="/renovim-banjo" className="text-orange-500 hover:underline">
-                Renovim banjo
+              <Link to="/renovim-banjo" className="text-orange-700 underline hover:text-orange-900">
+                Renovim i banjos
               </Link>
+              <Link to="/cati" className="text-orange-700 underline hover:text-orange-900">
+                Ndërtim dhe riparim çatie
+              </Link>
+
+              <Link to="/fasada" className="text-orange-700 underline hover:text-orange-900">
+                Fasadë dhe izolim
+              </Link>
+
 
             </div>
 
@@ -168,9 +158,9 @@ export default function NdertimPrizren() {
         <div className="mt-16 text-center">
           <Link
             to="/nis-projektin"
-            className="bg-orange-500 text-white px-8 py-4 rounded-xl text-lg font-semibold"
+            className="inline-block bg-slate-900 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-slate-800"
           >
-            Filloni tani – Publikoni projektin tuaj
+            Fillo projektin falas
           </Link>
         </div>
 

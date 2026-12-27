@@ -10,13 +10,11 @@ export default function NdertimTirane() {
       <Helmet>
         <meta name="robots" content="index, follow" />
 
-        <title>
-          Kompani ndërtimi në Tiranë | Ndërtim dhe renovim profesional
-        </title>
+        <title>Kompani ndërtimi në Tiranë | Kërko oferta | Ndertimnet</title>
 
         <meta
           name="description"
-          content="Gjej kompani ndërtimi në Tiranë për ndërtim, renovim dhe projekte të mëdha. Publiko projektin dhe merr oferta nga profesionistë të verifikuar."
+          content="Kërkoni kompani ndërtimi në Tiranë për renovim banese, ndërtim shtëpie ose punime zyre? Përshkruani projektin dhe krahasoni ofertat që merrni në Ndertimnet."
         />
 
         <link
@@ -25,10 +23,10 @@ export default function NdertimTirane() {
         />
 
         {/* Open Graph */}
-        <meta property="og:title" content="Ndërtim në Tiranë | Ndertimnet" />
+        <meta property="og:title" content="Kompani ndërtimi në Tiranë | Kërko oferta | Ndertimnet" />
         <meta
           property="og:description"
-          content="Platforma për të gjetur kompani ndërtimi në Tiranë. Merr oferta dhe krahaso çmimet."
+          content="Kërkoni kompani ndërtimi në Tiranë për renovim banese, ndërtim shtëpie ose punime zyre? Përshkruani projektin dhe krahasoni ofertat që merrni në Ndertimnet."
         />
         <meta
           property="og:url"
@@ -41,48 +39,40 @@ export default function NdertimTirane() {
 
         {/* HERO */}
         <h1 className="text-4xl md:text-5xl font-bold mb-6">
-          Kompani ndërtimi në Tiranë
+          Gjeni kompani ndërtimi në Tiranë
         </h1>
 
         <p className="text-lg text-gray-600 mb-8 max-w-2xl">
-          Po kërkoni kompani ndërtimi në Tiranë për ndërtim apo renovim?
-          Ndertimnet ju ndihmon të gjeni profesionistë të verifikuar për
-          projekte banimi, afariste dhe zhvillime të mëdha urbane.
+          Po planifikoni renovim banese, ndërtim shtëpie ose punime zyre në Tiranë? Paraqiteni kërkesën në Ndertimnet. Kompanitë që interesohen për projektin mund të dërgojnë oferta, të cilat i krahasoni para se të vendosni.
         </p>
 
         {/* CTA */}
         <Link
           to="/nis-projektin"
-          className="inline-block bg-orange-500 text-white px-8 py-4 rounded-xl font-semibold hover:bg-orange-600 transition"
+          className="inline-block bg-slate-900 text-white px-8 py-4 rounded-xl font-semibold hover:bg-slate-800 transition"
         >
-          Publiko projekt
+          Fillo projektin falas
         </Link>
+        <p className="mt-3 text-sm text-gray-600">
+          Publikimi është falas gjatë ofertës hyrëse. Çmimi dhe zbritja shfaqen para dërgimit.
+          {" "}Ofertat varen nga interesi i kompanive.
+        </p>
+
 
         {/* ================= CONTENT ================= */}
         <div className="mt-16 space-y-6 text-gray-700">
 
           {/* SECTION 1 */}
-          <h2 className="text-2xl font-semibold">
-            Ndërtim dhe renovim në Tiranë
-          </h2>
-
-          <p>
-            Tirana është qyteti me zhvillimin më të madh urban në Shqipëri,
-            me një rritje të vazhdueshme të projekteve të ndërtimit. Nga
-            komplekse banimi moderne deri tek ndërtesa afariste dhe projekte
-            infrastrukturore, kërkesa për kompani ndërtimi profesionale është
-            shumë e lartë.
-          </p>
-
-          <p>
-            Për projekte të suksesshme në një treg kaq dinamik, është e rëndësishme
-            të bashkëpunoni me kompani që ofrojnë cilësi, përvojë dhe
-            profesionalizëm.
-          </p>
+          <h2 className="text-2xl font-semibold">Si të kërkoni një ofertë ndërtimi në Tiranë?</h2>
+          <p>Për një banesë ose zyrë në ndërtesë të përbashkët, shënoni katin, ashensorin, mundësitë për ngarkim-shkarkim dhe kufizimet e punimeve. Për objekt të ri, tregoni fazën e projektit dhe çfarë duhet të përfundohet.</p>
+          <p>Krahasojini ofertat për të njëjtën listë punimesh, duke dalluar materialet, punën, transportin dhe afatet. Pyesni çfarë ndryshon në çmim kur zbulohet një problem i paparashikuar.</p>
+          <Link to="/nis-projektin" className="inline-block rounded-xl bg-slate-900 px-6 py-3 font-semibold text-white hover:bg-slate-800">
+            Fillo kërkesën për ofertë
+          </Link>
 
           {/* SECTION 2 */}
           <h2 className="text-2xl font-semibold">
-            Çfarë shërbimesh ofrohen në Tiranë?
+            Çfarë punimesh mund të kërkoni në Tiranë?
           </h2>
 
           <ul className="list-disc pl-6 space-y-2">
@@ -94,20 +84,12 @@ export default function NdertimTirane() {
           </ul>
 
           {/* SECTION 3 */}
-          <h2 className="text-2xl font-semibold">
-            Si funksionon Ndertimnet?
-          </h2>
-
-          <p>
-            Me Ndertimnet, ju mund të publikoni projektin tuaj dhe të merrni
-            oferta nga kompani ndërtimi në Tiranë që janë të interesuara për
-            realizimin e tij.
-          </p>
-
-          <p>
-            Krahasoni ofertat, analizoni çmimet dhe zgjidhni kompaninë më të
-            përshtatshme për projektin tuaj.
-          </p>
+          <h2 className="text-2xl font-semibold">Si funksionon Ndertimnet?</h2>
+          <ol className="list-decimal pl-6 space-y-2">
+            <li>Përshkruani projektin dhe zgjidhni qytetin përkatës.</li>
+            <li>Krijoni llogarinë ose kyçuni, plotësoni të dhënat dhe dërgojeni kërkesën për shqyrtim.</li>
+            <li>Kompanitë e interesuara mund t'ju dërgojnë oferta. Krahasoni punimet, çmimet dhe kushtet; ju vendosni si të vazhdoni.</li>
+          </ol>
 
           {/* SECTION 4 */}
           <h2 className="text-2xl font-semibold">
@@ -115,8 +97,7 @@ export default function NdertimTirane() {
           </h2>
 
           <p>
-            Kompanitë ndërtimore operojnë në të gjitha zonat kryesore të qytetit,
-            përfshirë:
+            Nëse projekti ndodhet në një nga këto zona ose në rrethinë, përmendni vendndodhjen në përshkrim. Disponueshmëria e kompanive varet nga projekti.
           </p>
 
           <ul className="list-disc pl-6 space-y-2">
@@ -133,10 +114,9 @@ export default function NdertimTirane() {
           </h2>
 
           <ul className="list-disc pl-6 space-y-2">
-            <li>Kompani të verifikuara dhe profesionale</li>
-            <li>Krahasim i ofertave në një vend</li>
-            <li>Kursim kohe dhe vendimmarrje më e mirë</li>
-            <li>Proces i thjeshtë dhe transparent</li>
+            <li>Paraqiteni projektin në një kërkesë të vetme.</li>
+            <li>Krahasoni ofertat që merrni, përfshirë materialet, punën dhe afatin.</li>
+            <li>Vendosni vetë nëse dhe me cilën kompani dëshironi të vazhdoni.</li>
           </ul>
 
           {/* INTERNAL LINKS */}
@@ -148,17 +128,25 @@ export default function NdertimTirane() {
 
             <div className="flex flex-wrap gap-4 text-sm">
 
-              <Link to="/renovime" className="text-orange-500 hover:underline">
+              <Link to="/renovime" className="text-orange-700 underline hover:text-orange-900">
                 Renovime
               </Link>
 
-              <Link to="/elektricist" className="text-orange-500 hover:underline">
+              <Link to="/elektricist" className="text-orange-700 underline hover:text-orange-900">
                 Elektricist
               </Link>
 
-              <Link to="/renovim-banjo" className="text-orange-500 hover:underline">
-                Renovim banjo
+              <Link to="/renovim-banjo" className="text-orange-700 underline hover:text-orange-900">
+                Renovim i banjos
               </Link>
+              <Link to="/cati" className="text-orange-700 underline hover:text-orange-900">
+                Ndërtim dhe riparim çatie
+              </Link>
+
+              <Link to="/fasada" className="text-orange-700 underline hover:text-orange-900">
+                Fasadë dhe izolim
+              </Link>
+
 
             </div>
 
@@ -170,9 +158,9 @@ export default function NdertimTirane() {
         <div className="mt-16 text-center">
           <Link
             to="/nis-projektin"
-            className="bg-orange-500 text-white px-8 py-4 rounded-xl text-lg font-semibold"
+            className="inline-block bg-slate-900 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-slate-800"
           >
-            Filloni tani – Publikoni projektin tuaj
+            Fillo projektin falas
           </Link>
         </div>
 
