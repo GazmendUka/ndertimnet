@@ -15,11 +15,11 @@ export default function Pllakashtrues() {
       <Helmet>
         <html lang="sq" />
 
-        <title>Pllakashtrues në Shqipëri dhe Kosovë | Ndertimnet</title>
+        <title>Pllakashtrues dhe vendosje pllakash | Oferta | Ndertimnet</title>
 
         <meta
           name="description"
-          content="Gjej pllaka-shtrues për vendosje profesionale të pllakave. Punime për banjo, kuzhine dhe ambiente të tjera."
+          content="Kërko pllakashtrues për banjo, kuzhinë, mure ose dysheme në Kosovë e Shqipëri. Përshkruaj projektin dhe krahaso ofertat që merr."
         />
 
         <meta
@@ -44,13 +44,11 @@ export default function Pllakashtrues() {
               </div>
 
               <h1 className="mt-6 text-4xl font-bold tracking-tight">
-                Pllakashtrues për punime precize dhe cilësore
+                Gjej pllakashtrues për banjo, kuzhinë dhe dysheme
               </h1>
 
               <p className="mt-6 text-lg text-slate-600">
-                Vendosja e pllakave kërkon saktësi dhe përvojë. Një punë e
-                realizuar mirë garanton një pamje estetike dhe qëndrueshmëri
-                afatgjatë.
+                Po kërkon vendosje pllakash në mure, dysheme apo verandë? Paraqit punën në Ndertimnet në Kosovë ose Shqipëri dhe krahaso ofertat e mjeshtërve që interesohen.
               </p>
 
               <div className="mt-8 flex gap-4">
@@ -58,11 +56,32 @@ export default function Pllakashtrues() {
                   to="/nis-projektin"
                   className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
                 >
-                  Publiko projektin
+                  Fillo projektin falas
                 </Link>
               </div>
+              <p className="mt-3 text-sm text-slate-600">
+                Publikimi është falas gjatë ofertës hyrëse. Çmimi dhe zbritja shfaqen para dërgimit.
+                {" "}Ofertat varen nga interesi i kompanive.
+              </p>
             </div>
           </div>
+        </section>
+
+        {/* PROJECT PREPARATION */}
+        <section className="max-w-5xl mx-auto px-6 py-10" aria-label="Përgatit kërkesën për ofertë">
+          <h2 className="text-2xl font-bold">Çfarë të përfshish në kërkesën për ofertë?</h2>
+          <p className="mt-4 leading-7 text-slate-700">
+            Shëno metrat katrorë, formatin e pllakave, llojin e sipërfaqes dhe nëse duhen hequr pllakat e vjetra. Përmend nëse ka nevojë për hidroizolim, nivelim apo prerje të veçanta.
+          </p>
+          <h3 className="mt-6 text-lg font-semibold">Si funksionon Ndertimnet?</h3>
+          <ol className="mt-3 list-decimal space-y-2 pl-6 text-slate-700">
+            <li>Përshkruaj projektin dhe zgjidh qytetin.</li>
+            <li>Krijo llogarinë ose kyçu, plotëso të dhënat dhe dërgo kërkesën për shqyrtim.</li>
+            <li>Kompanitë e interesuara mund të dërgojnë oferta; krahasoji dhe vendos vetë.</li>
+          </ol>
+          <Link to="/nis-projektin" className="mt-5 inline-block rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800">
+            Fillo kërkesën për ofertë
+          </Link>
         </section>
 
         {/* INTRO */}
@@ -150,9 +169,9 @@ export default function Pllakashtrues() {
 
             <div className="grid md:grid-cols-3 gap-6 mt-10">
               {[
-                "Gjej profesionistë të besueshëm",
-                "Krahaso oferta dhe çmime",
-                "Kursen kohë dhe përpjekje",
+                "Një kërkesë për projektin tënd",
+                "Krahaso ofertat që merr",
+                "Ti vendos nëse do të vazhdosh",
               ].map((item) => (
                 <div key={item} className="p-6 bg-slate-50 rounded-xl">
                   <ShieldCheck className="h-6 w-6 mb-2" />
@@ -169,19 +188,14 @@ export default function Pllakashtrues() {
 
           <div className="flex flex-wrap gap-4">
             {[
-              "/ndertime",
-              "/renovime",
-              "/renovim-banjo",
-              "/renovim-kuzhine",
-              "/elektricist",
-              "/fasada",
-              "/lyerje",
-              "/cati",
-              "/pllakashtrues",
-              "/dysheme",
-            ].map((path) => (
-              <Link key={path} to={path} className="text-blue-600">
-                {path.replace("/", "")}
+              ["/renovim-banjo", "Renovim i banjos"],
+              ["/renovim-kuzhine", "Renovim i kuzhinës"],
+              ["/dysheme", "Dysheme dhe parket"],
+              ["/renovime", "Renovim shtëpie dhe banese"],
+              ["/ndertim/prishtine", "Kompani ndërtimi në Prishtinë"],
+            ].map(([path, label]) => (
+              <Link key={path} to={path} className="text-blue-700 underline hover:text-blue-900">
+                {label}
               </Link>
             ))}
           </div>
@@ -197,20 +211,20 @@ export default function Pllakashtrues() {
 
             <div className="mt-10 space-y-6">
               <div>
-                <h4 className="font-semibold">
+                <h3 className="font-semibold">
                   Sa kushton vendosja e pllakave?
-                </h4>
+                </h3>
                 <p className="text-slate-600">
-                  Çmimi varet nga sipërfaqja dhe lloji i pllakave.
+                  Çmimi varet nga sipërfaqja, formati dhe modeli i vendosjes, përgatitja e bazës, prerjet dhe heqja e materialit ekzistues. Kërko sqarim për ngjitësin, fugën, materialet dhe largimin e mbetjeve.
                 </p>
               </div>
 
               <div>
-                <h4 className="font-semibold">
-                  Sa zgjat puna?
-                </h4>
+                <h3 className="font-semibold">
+                  A përfshihet hidroizolimi në vendosjen e pllakave?
+                </h3>
                 <p className="text-slate-600">
-                  Nga disa ditë në varësi të projektit.
+                  Jo domosdoshmërisht. Kur bëhet fjalë për banjo ose ambient të lagësht, përcakto në kërkesë nëse duhet hidroizolim dhe kërko ta shohësh veçmas në ofertë.
                 </p>
               </div>
             </div>
@@ -229,7 +243,7 @@ export default function Pllakashtrues() {
                 to="/nis-projektin"
                 className="inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
               >
-                Publiko projektin
+                Fillo projektin falas
               </Link>
             </div>
           </div>

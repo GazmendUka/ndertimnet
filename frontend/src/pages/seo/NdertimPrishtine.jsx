@@ -10,13 +10,11 @@ export default function NdertimPrishtine() {
       <Helmet>
         <meta name="robots" content="index, follow" />
 
-        <title>
-          Kompani ndërtimi në Prishtinë | Ndërtim dhe renovim profesional
-        </title>
+        <title>Kompani ndërtimi në Prishtinë | Kërko oferta | Ndertimnet</title>
 
         <meta
           name="description"
-          content="Gjej kompani ndërtimi në Prishtinë për ndërtim shtëpie, renovim banese dhe projekte të tjera. Publiko projektin dhe merr oferta nga profesionistë të verifikuar."
+          content="Kërkoni kompani ndërtimi në Prishtinë për renovim banese, ndërtim shtëpie ose izolim fasade? Përshkruani projektin dhe krahasoni ofertat që merrni në Ndertimnet."
         />
 
         <link
@@ -25,10 +23,10 @@ export default function NdertimPrishtine() {
         />
 
         {/* Open Graph */}
-        <meta property="og:title" content="Ndërtim në Prishtinë | Ndertimnet" />
+        <meta property="og:title" content="Kompani ndërtimi në Prishtinë | Kërko oferta | Ndertimnet" />
         <meta
           property="og:description"
-          content="Platforma për të gjetur kompani ndërtimi në Prishtinë. Merr oferta dhe krahaso çmimet."
+          content="Kërkoni kompani ndërtimi në Prishtinë për renovim banese, ndërtim shtëpie ose izolim fasade? Përshkruani projektin dhe krahasoni ofertat që merrni në Ndertimnet."
         />
         <meta
           property="og:url"
@@ -41,46 +39,40 @@ export default function NdertimPrishtine() {
 
         {/* HERO */}
         <h1 className="text-4xl md:text-5xl font-bold mb-6">
-          Kompani ndërtimi në Prishtinë
+          Gjeni kompani ndërtimi në Prishtinë
         </h1>
 
         <p className="text-lg text-gray-600 mb-8 max-w-2xl">
-          Po kërkoni kompani ndërtimi në Prishtinë për ndërtim, renovim apo
-          projekte të tjera? Ndertimnet ju ndihmon të lidheni me kompani të
-          besueshme dhe të verifikuara në treg.
+          Po planifikoni renovim banese, ndërtim shtëpie ose izolim fasade në Prishtinë? Paraqiteni kërkesën në Ndertimnet. Kompanitë që interesohen për projektin mund të dërgojnë oferta, të cilat i krahasoni para se të vendosni.
         </p>
 
         {/* CTA */}
         <Link
           to="/nis-projektin"
-          className="inline-block bg-orange-500 text-white px-8 py-4 rounded-xl font-semibold hover:bg-orange-600 transition"
+          className="inline-block bg-slate-900 text-white px-8 py-4 rounded-xl font-semibold hover:bg-slate-800 transition"
         >
-          Publiko projekt
+          Fillo projektin falas
         </Link>
+        <p className="mt-3 text-sm text-gray-600">
+          Publikimi është falas gjatë ofertës hyrëse. Çmimi dhe zbritja shfaqen para dërgimit.
+          {" "}Ofertat varen nga interesi i kompanive.
+        </p>
+
 
         {/* ================= CONTENT ================= */}
         <div className="mt-16 space-y-6 text-gray-700">
 
           {/* SECTION 1 */}
-          <h2 className="text-2xl font-semibold">
-            Ndërtim dhe renovim në Prishtinë
-          </h2>
-
-          <p>
-            Prishtina është qendra kryesore ekonomike në Kosovë dhe një nga
-            qytetet me zhvillimin më të shpejtë në ndërtim. Nga ndërtesa të reja
-            banimi deri tek renovime moderne të apartamenteve, kërkesa për
-            kompani ndërtimi profesionale është në rritje të vazhdueshme.
-          </p>
-
-          <p>
-            Për të siguruar një rezultat cilësor, është e rëndësishme të punoni
-            me kompani që kanë përvojë dhe reputacion të mirë në tregun lokal.
-          </p>
+          <h2 className="text-2xl font-semibold">Si të kërkoni një ofertë ndërtimi në Prishtinë?</h2>
+          <p>Për renovim në një apartament, përmendni katin, ashensorin, qasjen për materiale, orarin e mundshëm të punës dhe mënyrën e largimit të mbetjeve. Për ndërtim shtëpie, shënoni sipërfaqen, fazën e projektit dhe nëse kërkoni konstruksion apo punime të plota.</p>
+          <p>Në ofertë kërkoni ndarje të punës, materialeve, transportit dhe mbetjeve. Nëse jetoni në banesë gjatë renovimit, tregoni cilat dhoma duhet të mbeten funksionale.</p>
+          <Link to="/nis-projektin" className="inline-block rounded-xl bg-slate-900 px-6 py-3 font-semibold text-white hover:bg-slate-800">
+            Fillo kërkesën për ofertë
+          </Link>
 
           {/* SECTION 2 */}
           <h2 className="text-2xl font-semibold">
-            Çfarë shërbimesh ofrohen në Prishtinë?
+            Çfarë punimesh mund të kërkoni në Prishtinë?
           </h2>
 
           <ul className="list-disc pl-6 space-y-2">
@@ -92,21 +84,12 @@ export default function NdertimPrishtine() {
           </ul>
 
           {/* SECTION 3 */}
-          <h2 className="text-2xl font-semibold">
-            Si të gjeni kompaninë e duhur?
-          </h2>
-
-          <p>
-            Gjetja e një kompanie ndërtimi në Prishtinë mund të jetë sfiduese për
-            shkak të numrit të madh të ofertuesve në treg. Me Ndertimnet, ju
-            thjesht publikoni projektin tuaj dhe kompanitë e interesuara ju
-            kontaktojnë me oferta konkrete.
-          </p>
-
-          <p>
-            Kjo ju lejon të krahasoni çmimet, përvojën dhe kushtet, duke ju dhënë
-            kontroll të plotë në vendimmarrje.
-          </p>
+          <h2 className="text-2xl font-semibold">Si funksionon Ndertimnet?</h2>
+          <ol className="list-decimal pl-6 space-y-2">
+            <li>Përshkruani projektin dhe zgjidhni qytetin përkatës.</li>
+            <li>Krijoni llogarinë ose kyçuni, plotësoni të dhënat dhe dërgojeni kërkesën për shqyrtim.</li>
+            <li>Kompanitë e interesuara mund t'ju dërgojnë oferta. Krahasoni punimet, çmimet dhe kushtet; ju vendosni si të vazhdoni.</li>
+          </ol>
 
           {/* SECTION 4 */}
           <h2 className="text-2xl font-semibold">
@@ -114,8 +97,7 @@ export default function NdertimPrishtine() {
           </h2>
 
           <p>
-            Kompanitë ndërtimore në Prishtinë operojnë në të gjitha lagjet,
-            përfshirë:
+            Nëse projekti ndodhet në një nga këto zona ose në rrethinë, përmendni vendndodhjen në përshkrim. Disponueshmëria e kompanive varet nga projekti.
           </p>
 
           <ul className="list-disc pl-6 space-y-2">
@@ -132,10 +114,9 @@ export default function NdertimPrishtine() {
           </h2>
 
           <ul className="list-disc pl-6 space-y-2">
-            <li>Kompani të verifikuara dhe serioze</li>
-            <li>Mundësi për të krahasuar oferta të ndryshme</li>
-            <li>Kurseni kohë dhe shmangni rrezikun</li>
-            <li>Proces i thjeshtë dhe i shpejtë</li>
+            <li>Paraqiteni projektin në një kërkesë të vetme.</li>
+            <li>Krahasoni ofertat që merrni, përfshirë materialet, punën dhe afatin.</li>
+            <li>Vendosni vetë nëse dhe me cilën kompani dëshironi të vazhdoni.</li>
           </ul>
 
           {/* INTERNAL LINKS */}
@@ -147,17 +128,25 @@ export default function NdertimPrishtine() {
 
             <div className="flex flex-wrap gap-4 text-sm">
 
-              <Link to="/renovime" className="text-orange-500 hover:underline">
+              <Link to="/renovime" className="text-orange-700 underline hover:text-orange-900">
                 Renovime
               </Link>
 
-              <Link to="/elektricist" className="text-orange-500 hover:underline">
+              <Link to="/elektricist" className="text-orange-700 underline hover:text-orange-900">
                 Elektricist
               </Link>
 
-              <Link to="/renovim-banjo" className="text-orange-500 hover:underline">
-                Renovim banjo
+              <Link to="/renovim-banjo" className="text-orange-700 underline hover:text-orange-900">
+                Renovim i banjos
               </Link>
+              <Link to="/cati" className="text-orange-700 underline hover:text-orange-900">
+                Ndërtim dhe riparim çatie
+              </Link>
+
+              <Link to="/fasada" className="text-orange-700 underline hover:text-orange-900">
+                Fasadë dhe izolim
+              </Link>
+
 
             </div>
 
@@ -169,9 +158,9 @@ export default function NdertimPrishtine() {
         <div className="mt-16 text-center">
           <Link
             to="/nis-projektin"
-            className="bg-orange-500 text-white px-8 py-4 rounded-xl text-lg font-semibold"
+            className="inline-block bg-slate-900 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-slate-800"
           >
-            Filloni tani – Merr oferta për projektin tuaj
+            Fillo projektin falas
           </Link>
         </div>
 

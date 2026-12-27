@@ -12,11 +12,11 @@ export default function Renovime() {
       <Helmet>
         <html lang="sq" />
 
-        <title>Renovime në Shqipëri dhe Kosovë | Ndertimnet</title>
+        <title>Renovim shtëpie dhe banese | Oferta në Kosovë e Shqipëri | Ndertimnet</title>
 
         <meta
           name="description"
-          content="Gjej kompani për renovime të shtëpive dhe objekteve. Renovim banjo, kuzhine dhe më shumë."
+          content="Kërko kompani për renovim shtëpie, banese, banjoje apo kuzhine. Përshkruaj punimet në Ndertimnet dhe krahaso ofertat që merr."
         />
 
         <meta
@@ -41,13 +41,11 @@ export default function Renovime() {
               </div>
 
               <h1 className="mt-6 text-4xl font-bold tracking-tight">
-                Renovime për shtëpi dhe objekte
+                Gjej kompani për renovim shtëpie ose banese
               </h1>
 
               <p className="mt-6 text-lg text-slate-600">
-                Renovimi është mënyra më e mirë për të përmirësuar një hapësirë
-                ekzistuese. Nga ndryshime të vogla deri te transformime të
-                plota, renovimet rrisin komoditetin dhe vlerën e pronës.
+                Do të rinovosh një dhomë apo gjithë shtëpinë? Përshkruaj punimet vetëm një herë në Ndertimnet dhe krahaso ofertat që dërgojnë kompanitë e interesuara në Kosovë e Shqipëri.
               </p>
 
               <div className="mt-8 flex gap-4">
@@ -55,11 +53,32 @@ export default function Renovime() {
                   to="/nis-projektin"
                   className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
                 >
-                  Publiko projektin
+                  Fillo projektin falas
                 </Link>
               </div>
+              <p className="mt-3 text-sm text-slate-600">
+                Publikimi është falas gjatë ofertës hyrëse. Çmimi dhe zbritja shfaqen para dërgimit.
+                {" "}Ofertat varen nga interesi i kompanive.
+              </p>
             </div>
           </div>
+        </section>
+
+        {/* PROJECT PREPARATION */}
+        <section className="max-w-5xl mx-auto px-6 py-10" aria-label="Përgatit kërkesën për ofertë">
+          <h2 className="text-2xl font-bold">Çfarë të përfshish në kërkesën për ofertë?</h2>
+          <p className="mt-4 leading-7 text-slate-700">
+            Përshkruaj dhomat dhe sipërfaqen, punimet që kërkon, gjendjen ekzistuese, materialet që ke zgjedhur dhe nëse banesa do të jetë e banuar gjatë punës. Përmend afatin dhe buxhetin orientues nëse e ke.
+          </p>
+          <h3 className="mt-6 text-lg font-semibold">Si funksionon Ndertimnet?</h3>
+          <ol className="mt-3 list-decimal space-y-2 pl-6 text-slate-700">
+            <li>Përshkruaj projektin dhe zgjidh qytetin.</li>
+            <li>Krijo llogarinë ose kyçu, plotëso të dhënat dhe dërgo kërkesën për shqyrtim.</li>
+            <li>Kompanitë e interesuara mund të dërgojnë oferta; krahasoji dhe vendos vetë.</li>
+          </ol>
+          <Link to="/nis-projektin" className="mt-5 inline-block rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800">
+            Fillo kërkesën për ofertë
+          </Link>
         </section>
 
         {/* INTRO */}
@@ -168,19 +187,15 @@ export default function Renovime() {
 
           <div className="flex flex-wrap gap-4">
             {[
-              "/ndertime",
-              "/renovime",
-              "/renovim-banjo",
-              "/renovim-kuzhine",
-              "/elektricist",
-              "/fasada",
-              "/lyerje",
-              "/cati",
-              "/pllakashtrues",
-              "/dysheme",
-            ].map((path) => (
-              <Link key={path} to={path} className="text-blue-600">
-                {path.replace("/", "")}
+              ["/renovim-banjo", "Renovim i banjos"],
+              ["/renovim-kuzhine", "Renovim i kuzhinës"],
+              ["/dysheme", "Dysheme dhe parket"],
+              ["/lyerje", "Lyerje dhe bojatisje"],
+              ["/elektricist", "Instalime elektrike"],
+              ["/ndertime", "Ndërtim shtëpie dhe objektesh"],
+            ].map(([path, label]) => (
+              <Link key={path} to={path} className="text-blue-700 underline hover:text-blue-900">
+                {label}
               </Link>
             ))}
           </div>
@@ -196,20 +211,20 @@ export default function Renovime() {
 
             <div className="mt-10 space-y-6">
               <div>
-                <h4 className="font-semibold">
+                <h3 className="font-semibold">
                   Sa kushton një renovim?
-                </h4>
+                </h3>
                 <p className="text-slate-600">
-                  Çmimi varet nga lloji i punimeve dhe materialet.
+                  Çmimi varet nga sipërfaqja, gjendja e objektit, numri i zanateve, materialet, prishja dhe largimi i mbetjeve. Krahaso ofertat për të njëjtën listë punimesh dhe kërko sqarim për punët shtesë.
                 </p>
               </div>
 
               <div>
-                <h4 className="font-semibold">
-                  Sa zgjat renovimi?
-                </h4>
+                <h3 className="font-semibold">
+                  A mund ta ndaj renovimin në faza?
+                </h3>
                 <p className="text-slate-600">
-                  Nga disa ditë deri në disa javë.
+                  Po. Shpjego cilat punë kanë përparësi dhe kur dëshiron të fillojë secila fazë. Kërko që afatet dhe çmimet të jenë të qarta në ofertë.
                 </p>
               </div>
             </div>
@@ -228,7 +243,7 @@ export default function Renovime() {
                 to="/nis-projektin"
                 className="inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
               >
-                Publiko projektin
+                Fillo projektin falas
               </Link>
             </div>
           </div>

@@ -15,11 +15,11 @@ export default function Fasada() {
       <Helmet>
         <html lang="sq" />
 
-        <title>Fasada në Shqipëri dhe Kosovë | Ndertimnet</title>
+        <title>Fasadë dhe izolim termik | Oferta në Kosovë e Shqipëri | Ndertimnet</title>
 
         <meta
           name="description"
-          content="Gjej kompani për punime fasade dhe izolim. Përmirëso pamjen dhe mbrojtjen e objektit."
+          content="Kërko oferta për izolim termik, riparim apo lyerje fasade në Kosovë e Shqipëri. Përshkruaj punimet në Ndertimnet."
         />
 
         <meta
@@ -44,13 +44,11 @@ export default function Fasada() {
               </div>
 
               <h1 className="mt-6 text-4xl font-bold tracking-tight">
-                Fasada dhe izolimi i objektit
+                Gjej kompani për fasadë dhe izolim termik
               </h1>
 
               <p className="mt-6 text-lg text-slate-600">
-                Fasada është pamja dhe mbrojtja e jashtme e objektit. Një
-                fasadë e realizuar mirë përmirëson estetikën dhe rrit
-                efikasitetin energjetik.
+                Po kërkon izolim të fasadës, riparim ose lyerje të jashtme? Paraqit projektin në Ndertimnet dhe krahaso ofertat nga kompanitë që interesohen për punën.
               </p>
 
               <div className="mt-8 flex gap-4">
@@ -58,11 +56,32 @@ export default function Fasada() {
                   to="/nis-projektin"
                   className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
                 >
-                  Publiko projektin
+                  Fillo projektin falas
                 </Link>
               </div>
+              <p className="mt-3 text-sm text-slate-600">
+                Publikimi është falas gjatë ofertës hyrëse. Çmimi dhe zbritja shfaqen para dërgimit.
+                {" "}Ofertat varen nga interesi i kompanive.
+              </p>
             </div>
           </div>
+        </section>
+
+        {/* PROJECT PREPARATION */}
+        <section className="max-w-5xl mx-auto px-6 py-10" aria-label="Përgatit kërkesën për ofertë">
+          <h2 className="text-2xl font-bold">Çfarë të përfshish në kërkesën për ofertë?</h2>
+          <p className="mt-4 leading-7 text-slate-700">
+            Përshkruaj sipërfaqen e fasadës, numrin e kateve, gjendjen e murit, izolimin ekzistues dhe materialin që preferon nëse e ke zgjedhur. Përmend vështirësi të qasjes ose nevojën për skela.
+          </p>
+          <h3 className="mt-6 text-lg font-semibold">Si funksionon Ndertimnet?</h3>
+          <ol className="mt-3 list-decimal space-y-2 pl-6 text-slate-700">
+            <li>Përshkruaj projektin dhe zgjidh qytetin.</li>
+            <li>Krijo llogarinë ose kyçu, plotëso të dhënat dhe dërgo kërkesën për shqyrtim.</li>
+            <li>Kompanitë e interesuara mund të dërgojnë oferta; krahasoji dhe vendos vetë.</li>
+          </ol>
+          <Link to="/nis-projektin" className="mt-5 inline-block rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800">
+            Fillo kërkesën për ofertë
+          </Link>
         </section>
 
         {/* INTRO */}
@@ -150,9 +169,9 @@ export default function Fasada() {
 
             <div className="grid md:grid-cols-3 gap-6 mt-10">
               {[
-                "Gjej kompani fasade të besueshme",
-                "Krahaso oferta dhe çmime",
-                "Kursen kohë dhe përpjekje",
+                "Një kërkesë për projektin tënd",
+                "Krahaso ofertat që merr",
+                "Ti vendos nëse do të vazhdosh",
               ].map((item) => (
                 <div key={item} className="p-6 bg-slate-50 rounded-xl">
                   <ShieldCheck className="h-6 w-6 mb-2" />
@@ -169,19 +188,14 @@ export default function Fasada() {
 
           <div className="flex flex-wrap gap-4">
             {[
-              "/ndertime",
-              "/renovime",
-              "/renovim-banjo",
-              "/renovim-kuzhine",
-              "/elektricist",
-              "/fasada",
-              "/lyerje",
-              "/cati",
-              "/pllakashtrues",
-              "/dysheme",
-            ].map((path) => (
-              <Link key={path} to={path} className="text-blue-600">
-                {path.replace("/", "")}
+              ["/cati", "Ndërtim dhe riparim çatie"],
+              ["/lyerje", "Lyerje dhe bojatisje"],
+              ["/ndertime", "Ndërtim shtëpie dhe objektesh"],
+              ["/renovime", "Renovim shtëpie dhe banese"],
+              ["/ndertim/prishtine", "Kompani ndërtimi në Prishtinë"],
+            ].map(([path, label]) => (
+              <Link key={path} to={path} className="text-blue-700 underline hover:text-blue-900">
+                {label}
               </Link>
             ))}
           </div>
@@ -197,20 +211,20 @@ export default function Fasada() {
 
             <div className="mt-10 space-y-6">
               <div>
-                <h4 className="font-semibold">
+                <h3 className="font-semibold">
                   Sa kushton fasada?
-                </h4>
+                </h3>
                 <p className="text-slate-600">
-                  Çmimi varet nga sipërfaqja dhe materialet.
+                  Çmimi varet nga sipërfaqja, trashësia dhe lloji i izolimit, gjendja e murit, lartësia dhe skelat. Kërko që oferta të specifikojë materialet, shtresat, përfundimin dhe punën.
                 </p>
               </div>
 
               <div>
-                <h4 className="font-semibold">
-                  A ndihmon izolimi në kursim energjie?
-                </h4>
+                <h3 className="font-semibold">
+                  A është e mjaftueshme vetëm lyerja e fasadës?
+                </h3>
                 <p className="text-slate-600">
-                  Po, izolimi ul humbjen e nxehtësisë dhe kostot.
+                  Varet nga gjendja e objektit. Përshkruaj çarjet, lagështinë dhe izolimin ekzistues; kërko vlerësim profesional përpara se të zgjedhësh llojin e punës.
                 </p>
               </div>
             </div>
@@ -229,7 +243,7 @@ export default function Fasada() {
                 to="/nis-projektin"
                 className="inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
               >
-                Publiko projektin
+                Fillo projektin falas
               </Link>
             </div>
           </div>

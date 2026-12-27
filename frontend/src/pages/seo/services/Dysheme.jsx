@@ -15,11 +15,11 @@ export default function Dysheme() {
       <Helmet>
         <html lang="sq" />
 
-        <title>Dysheme në Shqipëri dhe Kosovë | Ndertimnet</title>
+        <title>Dysheme, parket dhe laminat | Kërko oferta | Ndertimnet</title>
 
         <meta
           name="description"
-          content="Gjej profesionistë për punime dyshemeje. Parket, laminat, pllaka dhe më shumë për ambiente moderne."
+          content="Kërko oferta për parket, laminat, pllaka apo dysheme të reja në Kosovë e Shqipëri. Përshkruaj projektin dhe krahaso ofertat që merr."
         />
 
         <meta
@@ -44,13 +44,11 @@ export default function Dysheme() {
               </div>
 
               <h1 className="mt-6 text-4xl font-bold tracking-tight">
-                Dysheme për çdo ambient
+                Gjej mjeshtër për dysheme, parket dhe laminat
               </h1>
 
               <p className="mt-6 text-lg text-slate-600">
-                Dyshemeja është një nga elementët më të rëndësishëm të një
-                hapësire. Ajo ndikon drejtpërdrejt në komoditetin, estetikën
-                dhe funksionalitetin e ambientit.
+                Po ndërron dyshemenë e shtëpisë, zyrës ose një ambienti tjetër? Përshkruaj projektin në Ndertimnet dhe krahaso ofertat që vijnë nga profesionistët e interesuar në Kosovë e Shqipëri.
               </p>
 
               <div className="mt-8 flex gap-4">
@@ -58,11 +56,32 @@ export default function Dysheme() {
                   to="/nis-projektin"
                   className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
                 >
-                  Publiko projektin
+                  Fillo projektin falas
                 </Link>
               </div>
+              <p className="mt-3 text-sm text-slate-600">
+                Publikimi është falas gjatë ofertës hyrëse. Çmimi dhe zbritja shfaqen para dërgimit.
+                {" "}Ofertat varen nga interesi i kompanive.
+              </p>
             </div>
           </div>
+        </section>
+
+        {/* PROJECT PREPARATION */}
+        <section className="max-w-5xl mx-auto px-6 py-10" aria-label="Përgatit kërkesën për ofertë">
+          <h2 className="text-2xl font-bold">Çfarë të përfshish në kërkesën për ofertë?</h2>
+          <p className="mt-4 leading-7 text-slate-700">
+            Përshkruaj metrat katrorë, llojin e dyshemesë, gjendjen e bazës dhe nëse duhet hequr materiali i vjetër. Përmend nëse nevojiten nivelim, profile anësore apo shkallë.
+          </p>
+          <h3 className="mt-6 text-lg font-semibold">Si funksionon Ndertimnet?</h3>
+          <ol className="mt-3 list-decimal space-y-2 pl-6 text-slate-700">
+            <li>Përshkruaj projektin dhe zgjidh qytetin.</li>
+            <li>Krijo llogarinë ose kyçu, plotëso të dhënat dhe dërgo kërkesën për shqyrtim.</li>
+            <li>Kompanitë e interesuara mund të dërgojnë oferta; krahasoji dhe vendos vetë.</li>
+          </ol>
+          <Link to="/nis-projektin" className="mt-5 inline-block rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800">
+            Fillo kërkesën për ofertë
+          </Link>
         </section>
 
         {/* INTRO */}
@@ -152,9 +171,9 @@ export default function Dysheme() {
 
             <div className="grid md:grid-cols-3 gap-6 mt-10">
               {[
-                "Gjej profesionistë të besueshëm",
-                "Krahaso oferta dhe çmime",
-                "Kursen kohë dhe përpjekje",
+                "Një kërkesë për projektin tënd",
+                "Krahaso ofertat që merr",
+                "Ti vendos nëse do të vazhdosh",
               ].map((item) => (
                 <div key={item} className="p-6 bg-slate-50 rounded-xl">
                   <ShieldCheck className="h-6 w-6 mb-2" />
@@ -171,19 +190,14 @@ export default function Dysheme() {
 
           <div className="flex flex-wrap gap-4">
             {[
-              "/ndertime",
-              "/renovime",
-              "/renovim-banjo",
-              "/renovim-kuzhine",
-              "/elektricist",
-              "/fasada",
-              "/lyerje",
-              "/cati",
-              "/pllakashtrues",
-              "/dysheme",
-            ].map((path) => (
-              <Link key={path} to={path} className="text-blue-600">
-                {path.replace("/", "")}
+              ["/renovime", "Renovim shtëpie dhe banese"],
+              ["/pllakashtrues", "Vendosje pllakash"],
+              ["/lyerje", "Lyerje dhe bojatisje"],
+              ["/renovim-kuzhine", "Renovim i kuzhinës"],
+              ["/renovim-banjo", "Renovim i banjos"],
+            ].map(([path, label]) => (
+              <Link key={path} to={path} className="text-blue-700 underline hover:text-blue-900">
+                {label}
               </Link>
             ))}
           </div>
@@ -199,21 +213,20 @@ export default function Dysheme() {
 
             <div className="mt-10 space-y-6">
               <div>
-                <h4 className="font-semibold">
+                <h3 className="font-semibold">
                   Sa kushton një dysheme e re?
-                </h4>
+                </h3>
                 <p className="text-slate-600">
-                  Çmimi varet nga materiali dhe sipërfaqja.
+                  Çmimi ndikohet nga sipërfaqja, materiali, gjendja e bazës, modeli i vendosjes, largimi i dyshemesë së vjetër dhe përfundimet. Krahaso nëse oferta përfshin nënshtresën dhe listelat.
                 </p>
               </div>
 
               <div>
-                <h4 className="font-semibold">
-                  Cili material është më i mirë?
-                </h4>
+                <h3 className="font-semibold">
+                  A mund të krahasoj parketin me laminatin?
+                </h3>
                 <p className="text-slate-600">
-                  Varet nga përdorimi – parketi për estetikë, pllakat për
-                  qëndrueshmëri.
+                  Po. Përshkruaj përdorimin e dhomës, preferencat dhe buxhetin; kërko alternativa të qarta të materialeve me kosto të ndarë.
                 </p>
               </div>
             </div>
@@ -232,7 +245,7 @@ export default function Dysheme() {
                 to="/nis-projektin"
                 className="inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
               >
-                Publiko projektin
+                Fillo projektin falas
               </Link>
             </div>
           </div>
