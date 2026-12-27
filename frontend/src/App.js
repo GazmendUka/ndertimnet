@@ -18,6 +18,7 @@ import PublicCompanyProfile from "./pages/company/PublicCompanyProfile";
 import MobileRuntime from "./platform/MobileRuntime";
 import NotificationRuntime from "./platform/NotificationRuntime";
 import ContentRulesPrompt from "./components/ContentRules";
+import MarketingConsent from "./marketing/MarketingConsent";
 
 function ScrollToTop() {
   const { pathname, search, hash } = useLocation();
@@ -71,6 +72,7 @@ function App() {
             />
 
           </Routes>
+          <MarketingConsent />
         </Router>
       </ErrorBoundary>
     </AuthProvider>
