@@ -57,6 +57,18 @@ class StoreBillingTests(BillingFixture, APITestCase):
         self.assertIn("Apple App Store", result.data['text'])
         self.assertNotIn("faqen e bankës", result.data['text'])
 
+    def test_pending_store_checkout_keeps_quote_over_introductory_boundary(self):
+        from datetime import datetime, timezone
+        before = datetime(2027, 3, 31, 21, 59, tzinfo=timezone.utc)
+        after = datetime(2027, 3, 31, 22, 0, tzinfo=timezone.utc)
+        with patch('payments.billing.timezone.now', return_value=before):
+            intent = self.prepare(code="standard", amount="29.00")
+        with patch('payments.billing.timezone.now', return_value=after):
+            overview = self.client.get('/api/billing/subscription/').data
+            self.assertEqual(overview['overview']['next_payment_amount'], '29.00')
+            self.assertEqual(overview['subscription']['periods'][0]['charge']['amount'], '29.00')
+        self.assertEqual(StoreCheckout.objects.get(pk=intent['id']).quoted_amount, Decimal('29.00'))
+
     def test_preparation_is_idempotent_does_not_grant_or_call_bank(self):
         with patch('payments.billing_views.create_checkout') as bank:
             a = self.prepare(); b = self.prepare()

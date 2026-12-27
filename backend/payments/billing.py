@@ -104,6 +104,24 @@ def ensure_period_charge(period):
     })[0]
 
 
+def subscription_charge_amounts(charge, now=None):
+    """Quote an unstarted draft only; retain the exact amount of every bank order.
+
+    This is also used for read-only display, so the first-payment button and
+    dashboard agree with checkout after the introductory price changes.
+    """
+    if (charge.period_id and charge.kind == PlatformCharge.Kind.SUBSCRIPTION
+            and not charge.period.subscription.started_at
+            and not charge.period.subscription.ends_at
+            and charge.status == PaymentStatus.PENDING
+            and not charge.checkouts.exists()
+            and not charge.store_checkouts.exists()):
+        plan = get_subscription_plan(charge.period.subscription.plan_code)
+        amount = plan.price_at(now)
+        return amount, plan.regular_price, plan.regular_price - amount
+    return charge.amount, charge.regular_amount, charge.discount_amount
+
+
 def available_period(company):
     now = timezone.now()
     sub = current_subscription(company, now)
@@ -241,7 +259,7 @@ def subscription_overview(company, subscription=None):
         due_at = period.ends_at
         amount = get_subscription_plan(sub.pending_plan_code or sub.plan_code).price_at(due_at)
     elif active and not sub.started_at:
-        amount = get_subscription_plan(sub.plan_code).price_at()
+        amount = subscription_charge_amounts(period.charge, now)[0]
     if not sub:
         state = 'none'
     elif not active:

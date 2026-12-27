@@ -4,7 +4,7 @@ This module calculates prices only. It does not grant access, charge a card,
 or decide when an offer becomes billable.
 """
 
-from datetime import date
+from datetime import date, timedelta
 from zoneinfo import ZoneInfo
 from django.utils import timezone
 from dataclasses import dataclass
@@ -16,6 +16,9 @@ OFFER_RATE = Decimal("0.01")
 OFFER_MINIMUM = Decimal("2.95")
 OFFER_MAXIMUM = Decimal("19.95")
 DEFAULT_LISTING_PRICE = Decimal("3.95")
+SUBSCRIPTION_REGULAR_FROM = date(2027, 4, 1)
+SUBSCRIPTION_INTRODUCTORY_UNTIL = SUBSCRIPTION_REGULAR_FROM - timedelta(days=1)
+SUBSCRIPTION_PRICING_TIMEZONE = "Europe/Stockholm"
 
 
 @dataclass(frozen=True)
@@ -28,8 +31,8 @@ class SubscriptionPlan:
 
     def price_at(self, when=None):
         when = when or timezone.now()
-        day = when.astimezone(ZoneInfo("Europe/Stockholm")).date() if hasattr(when, "astimezone") else when
-        return self.monthly_price if day < date(2027, 1, 1) else self.regular_price
+        day = when.astimezone(ZoneInfo(SUBSCRIPTION_PRICING_TIMEZONE)).date() if hasattr(when, "astimezone") else when
+        return self.monthly_price if day < SUBSCRIPTION_REGULAR_FROM else self.regular_price
 
 
 SUBSCRIPTION_PLANS = (
