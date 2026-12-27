@@ -12,9 +12,15 @@ const statusLabel = (s) => ({ paid: "Paguar", pending: "Në pritje", failed: "D�
 const date = (v) => v ? new Date(v).toLocaleDateString("sq-AL") : "Pas pagesës së parë";
 const paymentAmount = c => c.store_payment ? `${c.store_payment.amount} ${c.store_payment.currency}` : `${c.amount} €`;
 // Catalog dates are calendar dates in the pricing timezone, never browser-local instants.
-const pricingDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || "")
-  ? new Intl.DateTimeFormat("sq-AL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(v + "T00:00:00Z"))
-  : null;
+const pricingMonths = ["janar", "shkurt", "mars", "prill", "maj", "qershor",
+  "korrik", "gusht", "shtator", "tetor", "nëntor", "dhjetor"];
+const pricingDate = (v) => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || "");
+  if (!match) return null;
+  const [, year, month, day] = match;
+  const name = pricingMonths[Number(month) - 1];
+  return name && Number(day) >= 1 && Number(day) <= 31 ? `${Number(day)} ${name} ${year}` : null;
+};
 
 export function ListingPrice() {
   const [price, setPrice] = useState(null);
