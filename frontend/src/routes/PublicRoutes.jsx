@@ -22,6 +22,7 @@ import ResetPassword from "../pages/auth/ResetPassword";
 import PublicOnlyRoute from "../auth/PublicOnlyRoute";
 
 /* ================= CITY SEO ================= */
+import Diaspora from "../pages/seo/Diaspora";
 import NdertimPrishtine from "../pages/seo/NdertimPrishtine";
 import NdertimTirane from "../pages/seo/NdertimTirane";
 import NdertimPrizren from "../pages/seo/NdertimPrizren";
@@ -57,6 +58,7 @@ export default function PublicRoutes() {
         <Route path="/" element={<AuthRedirect />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/diaspora" element={<Diaspora />} />
         <Route path="/nis-projektin" element={<StartProject />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/reklama/:slug" element={<HeroAdvertisementPage />} />
