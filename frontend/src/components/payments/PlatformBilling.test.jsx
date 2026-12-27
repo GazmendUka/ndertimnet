@@ -8,7 +8,7 @@ const plans = [{ code: "standard", name: "Standard", monthly_price: "29.00", reg
 beforeEach(() => {
  billingService.refreshStatus.mockResolvedValue({ data: {} });
  jest.clearAllMocks(); isNativeBilling.mockReturnValue(false);
- billingService.catalog.mockResolvedValue({ data: { bank_payments_available: true, plans, listing: { regular_price: "3.95", discount: "3.95", payable: "0.00", introductory_free: true } } });
+ billingService.catalog.mockResolvedValue({ data: { bank_payments_available: true, plans, introductory_until: "2027-03-31", regular_from: "2027-04-01", listing: { regular_price: "3.95", discount: "3.95", payable: "0.00", introductory_free: true } } });
  billingService.subscription.mockResolvedValue({ data: { subscription: null } });
  billingService.terms.mockResolvedValue({ data: { text: "Marrëveshja", version: "v1" } });
  billingService.history.mockResolvedValue({ data: [] });
@@ -18,9 +18,16 @@ test("public tiers use catalog price, quotas, deadline and no per-offer fee", as
  expect(screen.getByText("Pro")).toBeInTheDocument();
  expect(screen.getByText(/10 oferta në muaj/)).toBeInTheDocument();
  expect(screen.getByText(/30 oferta në muaj/)).toBeInTheDocument();
- expect(screen.getByText(/49.00.*1 janarit 2027/)).toBeInTheDocument();
- expect(screen.getByText(/79.00.*1 janarit 2027/)).toBeInTheDocument();
+ expect(screen.getByText(/49.00.*1 prill 2027/)).toBeInTheDocument();
+ expect(screen.getByText(/79.00.*1 prill 2027/)).toBeInTheDocument();
+ expect(screen.getAllByText(/31 mars 2027/)).toHaveLength(2);
  expect(screen.getAllByText(/Pagesë mujore. Pa afat detyrues./)).toHaveLength(2);
+});
+test("promotion dates follow catalog rather than a hardcoded campaign", async () => {
+ billingService.catalog.mockResolvedValue({ data: { plans, introductory_until: "2027-05-31", regular_from: "2027-06-01" } });
+ render(<PublicSubscriptionPricing />); await screen.findByText("Standard");
+ expect(screen.getAllByText(/31 maj 2027.*1 qershor 2027/)).toHaveLength(2);
+ expect(screen.queryByText(/31 mars 2027/)).not.toBeInTheDocument();
 });
 test("regular prices hide expired promotion", async () => {
  billingService.catalog.mockResolvedValue({ data: { plans: plans.map(p => ({ ...p, monthly_price: p.regular_price })) } });

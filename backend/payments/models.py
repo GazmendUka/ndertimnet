@@ -230,7 +230,7 @@ class BillingSubscription(models.Model):
     canceled_at = models.DateTimeField(null=True, blank=True)
     ends_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
-    terms_version = models.CharField(max_length=40, default="2026-10-05-standard-pro-v1")
+    terms_version = models.CharField(max_length=40, default="2026-12-27-standard-pro-v2")
 
 
 class BillingPeriod(models.Model):

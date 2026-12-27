@@ -2,16 +2,21 @@
 
 ## Company subscription catalog
 
-| Plan | Monthly price through 2026-12-31 | Regular monthly price | Sent offers/month |
+| Plan | Monthly price through 2027-03-31 | Regular monthly price | Sent offers/month |
 | --- | --- | --- | --- |
 | Standard | EUR 29 | EUR 49 | 10 |
 | Pro | EUR 59 | EUR 79 | 30 |
 
-The regular price applies to the first renewal starting on or after 2027-01-01,
+The regular price applies to the first renewal starting on or after 2027-04-01,
 including existing subscribers. The date boundary uses Europe/Stockholm. A period
 starting before that boundary keeps its introductory amount for its full month.
 The server's `pricing.py` is authoritative for catalog, checkout and each new period.
 Paid charges and historical signed agreements are never rewritten.
+The first payment of a not-yet-started subscription uses the current catalog
+price until a bank checkout is created. Once a checkout exists, the charge's
+amount is preserved (also on resuming or retrying), so the verified bank order
+and application agree. A March checkout can therefore settle at its quoted
+introductory amount in April; subsequent renewal periods use the regular price.
 
 There is no binding period or three-month notice. Cancellation ends the subscription
 at the end of the current monthly period. New periods are not created beyond that date;

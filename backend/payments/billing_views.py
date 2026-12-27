@@ -22,9 +22,11 @@ from jobrequests.models import JobRequest
 from .offer_slots import require_offer_slot
 from offers.models import Offer
 from .models import BillingSubscription, PlatformCharge, PlatformCheckout, PaymentStatus
-from .pricing import SUBSCRIPTION_PLANS, get_subscription_plan
+from .pricing import (SUBSCRIPTION_PLANS, get_subscription_plan, SUBSCRIPTION_INTRODUCTORY_UNTIL,
+                      SUBSCRIPTION_REGULAR_FROM, SUBSCRIPTION_PRICING_TIMEZONE)
 from .billing import (publication_price, current_subscription, ensure_periods, add_months,
-                      validate_offer_price, offer_billing_state, subscription_overview)
+                      validate_offer_price, offer_billing_state, subscription_overview,
+                      subscription_charge_amounts)
 from .services.raiaccept import (create_checkout, get_transaction_details, RaiAcceptError,
                                 build_platform_payload, _credentials)
 
@@ -43,9 +45,10 @@ def bank_unavailable():
 
 
 def charge_data(charge):
+    amount, regular_amount, discount_amount = subscription_charge_amounts(charge)
     return {"id": charge.pk, "kind": charge.kind, "type_display": charge.get_kind_display(),
-            "amount": str(charge.amount), "regular_amount": str(charge.regular_amount),
-            "discount_amount": str(charge.discount_amount), "currency": charge.currency,
+            "amount": str(amount), "regular_amount": str(regular_amount),
+            "discount_amount": str(discount_amount), "currency": charge.currency,
             "status": charge.status, "created_at": charge.created_at, "paid_at": charge.paid_at,
             "offer_id": charge.offer_id, "job_request_id": charge.job_request_id,
             "subscription_id": charge.period.subscription_id if charge.period_id else None,
@@ -68,13 +71,15 @@ class BillingViewSet(viewsets.ViewSet):
     @action(detail=False, methods=["get"], permission_classes=[AllowAny])
     def catalog(self, request):
         price = {k: str(v) if isinstance(v, Decimal) else v for k, v in publication_price().items()}
+        now = timezone.now()
         return Response({"listing": price, "offer": {"per_offer_payment": False},
                          "offer_pack": {"code": "offers_3", "name": "Paketa 3 oferta", "price": str(PACK_PRICE), "offers": PACK_OFFERS, "expires": False},
-                         "plans": [{"code": p.code, "name": p.name, "monthly_price": str(p.price_at()),
+                         "plans": [{"code": p.code, "name": p.name, "monthly_price": str(p.price_at(now)),
                                     "introductory_price": str(p.monthly_price), "regular_price": str(p.regular_price),
                                     "offers": p.offers_per_month} for p in SUBSCRIPTION_PLANS],
-                         "introductory_until": "2026-12-31", "regular_from": "2027-01-01",
-                         "pricing_timezone": "Europe/Stockholm",
+                         "introductory_until": SUBSCRIPTION_INTRODUCTORY_UNTIL.isoformat(),
+                         "regular_from": SUBSCRIPTION_REGULAR_FROM.isoformat(),
+                         "pricing_timezone": SUBSCRIPTION_PRICING_TIMEZONE,
                          "introductory_offers": CompanyIntroductionSettings.current_allowance(), "notice_months": 0, "collection": "monthly_hosted_checkout",
                          "bank_payments_available": bank_payments_available()})
 
@@ -194,11 +199,11 @@ class BillingViewSet(viewsets.ViewSet):
                            for p in OfferPackPurchase.objects.filter(charge__company=company).order_by("-signed_at")]
             if not sub:
                 return Response({"overview": subscription_overview(company), "subscription": None, "agreements": agreements, "plan_changes": plan_changes, "free_offers_remaining": company.free_offers_remaining})
-            ensure_periods(sub)
+            current_period = ensure_periods(sub)
             periods = [{"id": p.pk, "starts_at": p.starts_at, "ends_at": p.ends_at,
                         "offers_used": p.offers_used, "monthly_offers": p.monthly_offers, "plan_code": p.plan_code, "charge": charge_data(p.charge)} for p in sub.periods.order_by("number")]
             return Response({"overview": subscription_overview(company, sub), "agreements": agreements, "plan_changes": plan_changes, "free_offers_remaining": company.free_offers_remaining, "subscription": {"id": sub.pk, "plan_code": sub.plan_code,
-                "monthly_price": str(get_subscription_plan(sub.plan_code).price_at()), "monthly_offers": sub.monthly_offers,
+                "monthly_price": str(subscription_charge_amounts(current_period.charge)[0] if current_period else sub.monthly_price), "monthly_offers": sub.monthly_offers,
                 "pending_plan_code": sub.pending_plan_code, "pending_plan_at": sub.pending_plan_at,
                 "started_at": sub.started_at, "canceled_at": sub.canceled_at, "ends_at": sub.ends_at,
                 "periods": periods}})
@@ -325,12 +330,13 @@ class BillingViewSet(viewsets.ViewSet):
             charge = PlatformCharge.objects.select_for_update().get(pk=charge.pk)
             if charge.period_id and not charge.period.subscription.started_at and charge.period.subscription.ends_at:
                 raise ValidationError({"detail": "Ky abonim u anulua para fillimit."})
-            if charge.period_id and not charge.period.subscription.started_at and not charge.checkouts.exists():
-                plan = get_subscription_plan(charge.period.subscription.plan_code)
-                charge.amount = plan.price_at()
-                charge.regular_amount = plan.regular_price
-                charge.discount_amount = plan.regular_price - charge.amount
+            amounts = subscription_charge_amounts(charge)
+            if amounts != (charge.amount, charge.regular_amount, charge.discount_amount):
+                charge.amount, charge.regular_amount, charge.discount_amount = amounts
                 charge.save(update_fields=["amount", "regular_amount", "discount_amount"])
+                sub = charge.period.subscription
+                sub.monthly_price = charge.amount
+                sub.save(update_fields=["monthly_price"])
             if charge.status == PaymentStatus.PAID:
                 return Response(charge_data(charge))
             if charge.offer_id:

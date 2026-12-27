@@ -53,7 +53,7 @@ currency and success code must match the locally stored payment.
 
 Company subscriptions: Standard EUR 29/month (EUR 49 regular), 10 offers/month;
 Pro EUR 59/month (EUR 79 regular), 30 offers/month. Introductory prices end on
-2026-12-31; the first renewal from 2027-01-01 uses regular prices. No binding
+2027-03-31; the first renewal from 2027-04-01 uses regular prices. No binding
 period or per-lead/offer/chat payment. Previously granted free offers are preserved,
 but new companies receive no automatic trial quota. Sending consumes an entitlement
 atomically. Revisions do not consume another offer. Contacts and chat open on sending.

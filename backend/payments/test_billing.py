@@ -240,7 +240,8 @@ class PlatformBillingTests(BillingFixture, APITestCase):
     def test_subscription_purchase_requires_consent_and_uses_server_price(self, create):
         r = self.client.post('/api/billing/subscribe/', {'plan': 'standard', 'platform': 'web'}, format='json')
         self.assertEqual(r.status_code, 400)
-        r = self.client.post('/api/billing/subscribe/', {'plan': 'standard', 'platform': 'web', 'accept_notice': True, 'signer_name': 'Test Person', 'terms_version': '2026-10-05-standard-pro-v1', 'amount': '0.01'}, format='json')
+        from payments.agreements import VERSION
+        r = self.client.post('/api/billing/subscribe/', {'plan': 'standard', 'platform': 'web', 'accept_notice': True, 'signer_name': 'Test Person', 'terms_version': VERSION, 'amount': '0.01'}, format='json')
         self.assertEqual(r.status_code, 202, r.data)
         self.assertEqual(r.data['charge']['amount'], '29.00')
         self.assertIsNone(BillingSubscription.objects.get().started_at)
