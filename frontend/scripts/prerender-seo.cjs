@@ -14,6 +14,7 @@ const root = path.resolve(__dirname, "..");
 const build = path.join(root, "build");
 const template = fs.readFileSync(path.join(build, "index.html"), "utf8");
 const routes = [
+  ["/diaspora", "Diaspora"],
   ["/ndertim/prishtine", "NdertimPrishtine"], ["/ndertim/tirane", "NdertimTirane"],
   ["/ndertim/prizren", "NdertimPrizren"], ["/ndertim/mitrovice", "NdertimMitrovice"],
   ["/ndertim/durres", "NdertimDurres"], ["/ndertim/vlore", "NdertimVlore"],

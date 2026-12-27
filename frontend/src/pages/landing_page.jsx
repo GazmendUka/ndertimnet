@@ -407,7 +407,18 @@ export default function LandingPage() {
         {heroAdvertisement && <SponsoredHeroAdvertisement advertisement={heroAdvertisement} />}
         {exampleOpen && <CampaignExampleDialog onClose={() => setExampleOpen(false)} returnFocusRef={exampleTriggerRef} />}
 
-        </> : <WebsiteLandingHero advertisement={heroAdvertisement} />}
+        </> : <>
+          <WebsiteLandingHero advertisement={heroAdvertisement} />
+          <section className="border-b border-[#e5e0d5] bg-white">
+            <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+              <div>
+                <h2 className="text-xl font-semibold">Jetoni jashtë vendit, por keni pronë në Kosovë?</h2>
+                <p className="mt-1 text-[#46584e]">Ndërtim, renovim, pastrim dhe mirëmbajtje — nisni kërkesën online nga kudo.</p>
+              </div>
+              <Link to="/diaspora" className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#17643f] px-5 py-3 font-semibold text-white hover:bg-[#10492e]">Për diasporën <ArrowRight size={18} aria-hidden="true" /></Link>
+            </div>
+          </section>
+        </>}
 
         <section aria-label={isNativeApp ? "Përparësitë e platformës" : undefined} className="border-b border-[#e5e0d5] bg-[#f7f4ee]">
           <div className={isNativeApp ? "mx-auto grid max-w-7xl grid-cols-2 gap-2 px-4 py-3 sm:px-6 lg:grid-cols-4 lg:px-8" : "mx-auto grid max-w-7xl gap-3 px-4 py-5 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8"}>
