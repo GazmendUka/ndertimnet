@@ -9,10 +9,10 @@ The Albanian website lets visitors opt in or reject optional advertising measure
 with equivalent buttons. The choice is stored locally for up to 180 days; the
 persistent "Cilësimet e cookies" control (or the privacy page's settings link)
 allows withdrawal. Revocation prevents new app-initiated signals; it cannot recall
-an already transmitted signal. Storage errors, expired preferences and browser
+an already transmitted signal. Storage errors (including a remembered grant in read-only storage), expired preferences and browser
 Global Privacy Control fail closed. No functionality is conditioned on acceptance.
 
-Only the anonymous visitor's public landing, about, pricing, service and known city
+Only the signed-out visitor's public landing, about, pricing, service and known city
 pages may trigger a minimal `PageView`. The app uses the image request published in
 Meta's base-code fallback, dynamically and only after consent. It deliberately does
 **not** load the Meta SDK in a document that may later become an authenticated or
@@ -21,7 +21,7 @@ we need. No noscript tag, CAPI, click IDs, user matching, project/form/payment d
 private/authenticated or dynamic pages, page paths or full referrer are sent.
 The image request's referrer policy is `origin` (not the visited page URL); standard
 network headers/IP and any Meta cookies allowed by that browser may still be
-processed by Meta. Marketing-query values are not copied into the request.
+processed by Meta; this is not a claim of anonymous data or anonymous visitors. Marketing-query values are not copied into the request.
 The deployment host must be the exact HTTPS production domain, and the native app
 and staging are excluded. To switch off all website pixel UI and requests, rebuild
 with `REACT_APP_META_PIXEL_ENABLED=false`. Not a guarantee of legal compliance.

@@ -134,3 +134,20 @@ test("feature kill switch prevents all marketing web activity", () => {
   if (before === undefined) delete process.env.REACT_APP_META_PIXEL_ENABLED;
   else process.env.REACT_APP_META_PIXEL_ENABLED = before;
 });
+
+test("an old grant in readable but non-writable storage cannot send a signal", () => {
+  const { browser, calls } = fakeBrowser("/cati");
+  saveMarketingConsent(browser.localStorage, "accepted");
+  browser.localStorage.setItem.mockImplementation(() => { throw Error("read-only"); });
+  expect(readMarketingConsent(browser.localStorage)).toBe("accepted");
+  expect(requestPageView(browser, browser.location, options)).toBe(false);
+  expect(calls).toHaveLength(0);
+});
+
+test("even a persisted acceptance on a staging hostname cannot emit events", () => {
+  const { browser, calls } = fakeBrowser("/cati");
+  browser.location = new URL("https://ndertimnet-staging-frontend.onrender.com/cati");
+  saveMarketingConsent(browser.localStorage, "accepted");
+  expect(requestPageView(browser, browser.location, options)).toBe(false);
+  expect(calls).toHaveLength(0);
+});

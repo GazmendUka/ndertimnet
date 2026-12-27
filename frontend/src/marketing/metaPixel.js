@@ -92,7 +92,15 @@ export function requestPageView(browser, route, { native, authenticated, loading
     || route.pathname !== browser.location.pathname
     || route.search !== browser.location.search || route.hash !== browser.location.hash) return false;
   try {
-    if (readMarketingConsent(browser.localStorage) !== "accepted") return false;
+    const storage = browser.localStorage;
+    if (readMarketingConsent(storage) !== "accepted") return false;
+    // A remembered grant must remain revocable. Probe a temporary
+    // constant (not the consent key: another tab may revoke concurrently).
+    // A read-only/blocked store must fail closed; never refresh a grant.
+    const probeKey = CONSENT_KEY + ":storage-check";
+    storage.setItem(probeKey, "1");
+    storage.removeItem(probeKey);
+    if (readMarketingConsent(storage) !== "accepted") return false;
     const pixel = new browser.Image(1, 1);
     // Browser sends only the website origin, never the full URL. Set
     // policy before src, since assigning src triggers the request.
