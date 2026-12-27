@@ -29,6 +29,14 @@ test("promotion dates follow catalog rather than a hardcoded campaign", async ()
  expect(screen.getAllByText(/31 maj 2027.*1 qershor 2027/)).toHaveLength(2);
  expect(screen.queryByText(/31 mars 2027/)).not.toBeInTheDocument();
 });
+test("promotion dates stay Albanian even without browser Albanian Intl support", async () => {
+ const englishOnlyIntl = jest.spyOn(Intl, "DateTimeFormat").mockImplementation(() => ({ format: () => "March 31, 2027" }));
+ try {
+  render(<PublicSubscriptionPricing />); await screen.findByText("Standard");
+  expect(screen.getAllByText(/31 mars 2027.*1 prill 2027/)).toHaveLength(2);
+  expect(screen.queryByText(/March 31, 2027/)).not.toBeInTheDocument();
+ } finally { englishOnlyIntl.mockRestore(); }
+});
 test("regular prices hide expired promotion", async () => {
  billingService.catalog.mockResolvedValue({ data: { plans: plans.map(p => ({ ...p, monthly_price: p.regular_price })) } });
  render(<PublicSubscriptionPricing />); await screen.findByText("Standard"); expect(screen.queryByText(/Çmim hyrës/)).not.toBeInTheDocument();
