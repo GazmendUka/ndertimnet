@@ -37,3 +37,10 @@ class Profession(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class TaxonomyTransition(models.Model):
+    """Private snapshot of old taxonomy associations for conflict-aware restoration."""
+    version = models.CharField(max_length=100, unique=True)
+    original_links = models.JSONField()
+    created_at = models.DateTimeField(auto_now_add=True)

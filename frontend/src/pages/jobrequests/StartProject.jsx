@@ -4,7 +4,7 @@ import { Helmet } from "react-helmet";
 import api from "../../api/axios";
 import { useAuth } from "../../auth/AuthContext";
 import { clearGuestProject, readGuestProject, saveGuestProject } from "../../utils/guestProject";
-import CategoryPicker, { projectCategories } from "../../components/jobrequests/CategoryPicker";
+import CategoryPicker, { projectCategories, OptionalSpeciality } from "../../components/jobrequests/CategoryPicker";
 const empty = () => ({ id: crypto.randomUUID(), title: "", description: "", city: "", profession: "", industry: "", category_mode: "" });
 
 export default function StartProject() {
@@ -106,6 +106,9 @@ export default function StartProject() {
         const next = { ...project, profession: "", industry: /^\d+$/.test(value) ? value : "", category_mode: /^\d+$/.test(value) ? "" : value };
         setProject(next); saveGuestProject(next);
       }} disabled={lookupError} />
+      <OptionalSpeciality professions={professions} category={project.category_mode || project.industry || professions.find(p => String(p.id) === project.profession)?.industry_detail?.id || ""} value={project.profession} disabled={lookupError || busy} onChange={value => {
+        const next = { ...project, profession: value }; setProject(next); saveGuestProject(next);
+      }} />
       <button disabled={busy} className="premium-btn btn-dark">{busy ? "Duke ruajtur…" : user ? "Ruaj dhe vazhdo projektin" : "Krijo llogari dhe vazhdo"}</button>
       {!user && <p>Keni llogari? <Link to="/login" className="underline">Hyni për të vazhduar</Link></p>}
       <button type="button" className="block text-sm underline" onClick={() => { clearGuestProject(); setProject(empty()); setConflict(null); setError(""); }}>Fshi draftin nga kjo skedë</button>

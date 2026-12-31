@@ -8,6 +8,26 @@ from locations.models import City
 from taxonomy.models import Profession, Industry
 
 
+def validate_category_selection(attrs, instance=None):
+    """Prevent a specialty from belonging to a different broad category."""
+    if not any(k in attrs for k in ('industry', 'profession', 'category_mode')):
+        return attrs
+    profession = attrs.get('profession', getattr(instance, 'profession', None))
+    industry = attrs.get('industry', getattr(instance, 'industry', None))
+    mode = attrs.get('category_mode', getattr(instance, 'category_mode', ''))
+    if 'profession' in attrs and profession and 'industry' not in attrs and not attrs.get('category_mode'):
+        # Legacy clients send only a specialty. Its industry is authoritative.
+        industry = profession.industry
+        attrs['industry'] = industry
+        mode = ''
+        attrs['category_mode'] = mode
+    if profession and industry and profession.industry_id != industry.pk:
+        raise serializers.ValidationError({'profession': 'Specialiteti nuk i përket kategorisë së zgjedhur.'})
+    if mode and (industry or profession):
+        raise serializers.ValidationError({'category_mode': 'Zgjidhni kategorinë ose punime të ndryshme / nuk jam i sigurt.'})
+    return attrs
+
+
 # ------------------------------------------------------------
 # ✅ Minimal Offer serializers (inline, undviker import-cirklar)
 # ------------------------------------------------------------
@@ -158,6 +178,9 @@ class JobRequestListSerializer(serializers.ModelSerializer):
 # ------------------------------------------------------------
 
 class JobRequestSerializer(serializers.ModelSerializer):
+    def validate(self, attrs):
+        return validate_category_selection(attrs, self.instance)
+
     industry = serializers.PrimaryKeyRelatedField(queryset=Industry.objects.filter(is_active=True), required=False, allow_null=True)
     customer = serializers.SerializerMethodField()
     city_detail = CitySerializer(source="city", read_only=True)
@@ -456,10 +479,13 @@ class JobRequestSerializer(serializers.ModelSerializer):
 # ------------------------------------------------------------
 
 class JobRequestDraftSerializer(serializers.ModelSerializer):
+    def validate(self, attrs):
+        return validate_category_selection(attrs, self.instance)
+
     industry = serializers.PrimaryKeyRelatedField(queryset=Industry.objects.filter(is_active=True), required=False, allow_null=True)
 
     city = serializers.PrimaryKeyRelatedField(queryset=City.objects.all(), required=False, allow_null=True)
-    profession = serializers.PrimaryKeyRelatedField(queryset=Profession.objects.all(), required=False, allow_null=True)
+    profession = serializers.PrimaryKeyRelatedField(queryset=Profession.objects.filter(is_active=True), required=False, allow_null=True)
 
     class Meta:
         model = JobRequestDraft
@@ -513,6 +539,11 @@ class JobRequestDraftSerializer(serializers.ModelSerializer):
 
 
 class JobRequestUpdateSerializer(serializers.ModelSerializer):
+    industry = serializers.PrimaryKeyRelatedField(queryset=Industry.objects.filter(is_active=True), required=False, allow_null=True)
+
+    def validate(self, attrs):
+        return validate_category_selection(attrs, self.instance)
+
     title = serializers.CharField(required=False, allow_blank=False)
     description = serializers.CharField(required=False, allow_blank=True)
     budget = serializers.DecimalField(
@@ -522,11 +553,11 @@ class JobRequestUpdateSerializer(serializers.ModelSerializer):
         allow_null=True
     )
     profession = serializers.PrimaryKeyRelatedField(
-        queryset=Profession.objects.all(),
+        queryset=Profession.objects.filter(is_active=True),
         required=False,
         allow_null=True
     )
 
     class Meta:
         model = JobRequest
-        fields = ["title", "description", "budget", "profession"]
+        fields = ["title", "description", "budget", "profession", "industry", "category_mode"]

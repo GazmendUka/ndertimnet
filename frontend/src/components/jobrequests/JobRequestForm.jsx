@@ -14,6 +14,7 @@ export default function JobRequestForm({
   const [budget, setBudget] = useState("");
   const [industry, setIndustry] = useState("");
   const [profession, setProfession] = useState("");
+  const [categoryMode, setCategoryMode] = useState("");
 
   const [error, setError] = useState(null);
   const industries = useMemo(() => {
@@ -42,6 +43,8 @@ export default function JobRequestForm({
       setTitle(initialData.title || "");
       setDescription(initialData.description || "");
       setBudget(initialData.budget ?? "");
+      setIndustry(String(initialData.industry_detail?.id || initialData.industry || ""));
+      setCategoryMode(initialData.category_mode || "");
       setProfession(
         initialData.profession
           ? String(initialData.profession)
@@ -70,13 +73,8 @@ export default function JobRequestForm({
       return;
     }
 
-    if (!industry) {
+    if (!industry && !categoryMode) {
       setError("Kategoria kryesore është e detyrueshme.");
-      return;
-    }
-
-    if (!profession) {
-      setError("Specialiteti është i detyrueshëm.");
       return;
     }
 
@@ -84,7 +82,9 @@ export default function JobRequestForm({
       title: title.trim(),
       description: description.trim(),
       budget: budget === "" ? null : Number(budget),
-      profession: Number(profession),
+      profession: profession ? Number(profession) : null,
+      industry: industry ? Number(industry) : null,
+      category_mode: categoryMode,
     };
 
     onSubmit(payload);
@@ -147,9 +147,12 @@ export default function JobRequestForm({
           Kategoria kryesore
         </label>
         <select
-          value={industry}
+          value={categoryMode || industry}
           onChange={(e) => {
-            setIndustry(e.target.value);
+            const value = e.target.value;
+            const mode = ["mixed", "unsure"].includes(value) ? value : "";
+            setCategoryMode(mode);
+            setIndustry(mode ? "" : value);
             setProfession("");
           }}
           className="premium-input"
@@ -161,13 +164,15 @@ export default function JobRequestForm({
               {item.name}
             </option>
           ))}
+          <option value="mixed">Punime të ndryshme</option>
+          <option value="unsure">Nuk jam i sigurt</option>
         </select>
       </div>
 
       {/* Profession */}
-      <div>
+      {filteredProfessions.length > 1 && <div>
         <label className="block text-sm font-medium mb-1">
-          Specialiteti
+          Lloji i punës (opsional)
         </label>
         <select
           value={profession}
@@ -175,14 +180,14 @@ export default function JobRequestForm({
           className="premium-input"
           disabled={loading || !industry}
         >
-          <option value="">Zgjidh specialitetin</option>
+          <option value="">E gjithë kategoria / nuk jam i sigurt</option>
           {filteredProfessions.map((p) => (
             <option key={p.id} value={p.id}>
               {p.name}
             </option>
           ))}
         </select>
-      </div>
+      </div>}
 
       <button
         type="submit"
