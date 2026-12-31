@@ -54,3 +54,16 @@ class CategoryRequestTests(BillingFixture, APITestCase):
         self.job.industry = self.industry
         self.job.save()
         self.assertTrue(JobRequest.objects.filter(profession_category_query(self.profession.pk), pk=self.job.pk).exists())
+
+    def test_specific_request_matches_other_specialist_in_same_industry(self):
+        other = Profession.objects.create(name='Other specialty', slug='other-specialty', industry=self.industry)
+        self.job.profession = other
+        self.job.industry = self.industry
+        self.job.save()
+        self.assertTrue(JobRequest.objects.filter(company_category_query(self.company), pk=self.job.pk).exists())
+
+    def test_invalid_combination_rejected(self):
+        other = Industry.objects.create(name='Other industry', slug='other-industry')
+        self.client.force_authenticate(self.customer)
+        response = self.client.post('/api/jobrequests/drafts/', dict(industry=other.pk, profession=self.profession.pk))
+        self.assertEqual(response.status_code, 400)

@@ -14,7 +14,7 @@ import { isEmailNotVerifiedError } from "../../utils/emailVerification";
 import { toast } from "react-hot-toast";
 import api from "../../api/axios";
 import { ListingPrice } from "../../components/payments/PlatformBilling";
-import CategoryPicker, { projectCategories, categoryLabel } from "../../components/jobrequests/CategoryPicker";
+import CategoryPicker, { projectCategories, categoryLabel, OptionalSpeciality } from "../../components/jobrequests/CategoryPicker";
 import SearchableSelect from "../../components/ui/SearchableSelect";
 
 export default function JobRequestCreate() {
@@ -770,6 +770,7 @@ export default function JobRequestCreate() {
         <CategoryPicker categories={categoryOptions} value={selectedCategory} disabled={saving || submitting || lookupsLoading} onChange={value => {
           setFormData(prev => ({ ...prev, profession: null, industry: /^\d+$/.test(value) ? Number(value) : null, category_mode: /^\d+$/.test(value) ? "" : value }));
         }} />
+        <OptionalSpeciality professions={professions} category={selectedCategory} value={formData.profession} disabled={saving || submitting || lookupsLoading} onChange={value => setFormData(prev => ({ ...prev, profession: value ? Number(value) : null }))} />
       </div>
 
       <div className="flex justify-between mt-4">
@@ -998,7 +999,7 @@ export default function JobRequestCreate() {
         </p>
         <p>
           <strong>Kategoria:</strong>{" "}
-          {categoryLabel(selectedCategory, categoryOptions)}
+          {categoryLabel(selectedCategory, categoryOptions)}{selectedProfession && selectedProfession.name !== categoryLabel(selectedCategory, categoryOptions) ? ` / ${selectedProfession.name}` : ""}
         </p>
 
         <p>
