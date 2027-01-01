@@ -3,6 +3,10 @@ package com.getcapacitor.myapp;
 import static org.junit.Assert.*;
 
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.net.Uri;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import org.junit.Test;
@@ -21,6 +25,26 @@ public class ExampleInstrumentedTest {
         // Context of the app under test.
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
 
-        assertEquals("com.getcapacitor.app", appContext.getPackageName());
+        assertEquals("com.ndertimnet.app", appContext.getPackageName());
+    }
+
+    @Test
+    public void appLinksResolveToNdertimnetActivity() {
+        Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        String[] urls = {
+            "https://ndertimnet.com/diaspora",
+            "https://www.ndertimnet.com/diaspora",
+            "ndertimnet://customer/jobrequests"
+        };
+        // Explicit package tests the installed manifest, not web domain verification.
+        for (String url : urls) {
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            intent.addCategory(Intent.CATEGORY_BROWSABLE);
+            intent.setPackage(appContext.getPackageName());
+            ResolveInfo info = appContext.getPackageManager()
+                .resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY);
+            assertNotNull(url, info);
+            assertEquals("com.ndertimnet.app.MainActivity", info.activityInfo.name);
+        }
     }
 }
