@@ -7,6 +7,9 @@ const config: CapacitorConfig = {
   backgroundColor: "#ffffff",
   loggingBehavior: "production",
   plugins: {
+    NativePurchases: {
+      autoFinishTransactions: false,
+    },
     CapacitorHttp: {
       enabled: true,
     },
@@ -25,6 +28,14 @@ const config: CapacitorConfig = {
     FirebaseMessaging: {
       presentationOptions: ["alert", "badge", "sound"],
     },
+  },
+  // Apple IAP only: do not add the purchase plugin to Android builds.
+  android: {
+    includePlugins: [
+      "@capacitor-firebase/messaging", "@capacitor/app", "@capacitor/browser",
+      "@capacitor/haptics", "@capacitor/keyboard", "@capacitor/network",
+      "@capacitor/preferences", "@capacitor/splash-screen", "@capacitor/status-bar",
+    ],
   },
   experimental: {
     ios: {
