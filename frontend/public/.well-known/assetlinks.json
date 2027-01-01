@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ndertimnet.app",
+      "sha256_cert_fingerprints": [
+        "6B:69:96:C0:AC:69:D1:4D:63:62:A3:B1:4B:E2:95:F2:D0:7A:9A:46:ED:A1:97:4A:BB:4F:E8:CC:A5:95:E2:8D"
+      ]
+    }
+  }
+]
