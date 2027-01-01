@@ -35,7 +35,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" />
                 <data android:host="ndertimnet.com" />
-                <data android:host="www.ndertimnet.com" />
+                <!-- www redirects to the canonical apex on Render and cannot verify app links. -->
             </intent-filter>
 
             <intent-filter>

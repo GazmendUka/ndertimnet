@@ -33,7 +33,6 @@ public class ExampleInstrumentedTest {
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
         String[] urls = {
             "https://ndertimnet.com/diaspora",
-            "https://www.ndertimnet.com/diaspora",
             "ndertimnet://customer/jobrequests"
         };
         // Explicit package tests the installed manifest, not web domain verification.
@@ -46,5 +45,15 @@ public class ExampleInstrumentedTest {
             assertNotNull(url, info);
             assertEquals("com.ndertimnet.app.MainActivity", info.activityInfo.name);
         }
+    }
+
+    @Test
+    public void wwwAliasRemainsWebOnly() {
+        Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.ndertimnet.com/diaspora"));
+        intent.addCategory(Intent.CATEGORY_BROWSABLE);
+        intent.setPackage(appContext.getPackageName());
+        assertNull(appContext.getPackageManager()
+            .resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY));
     }
 }
