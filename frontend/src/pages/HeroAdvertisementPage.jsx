@@ -1,3 +1,4 @@
+import { isIOSPurchaseLink } from "../platform/iosAccess";
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useParams } from "react-router-dom";
@@ -184,7 +185,7 @@ export default function HeroAdvertisementPage() {
                   </div>
                 )}
 
-                {advertisement.link_type === "external" && advertisement.target_url && (
+                {advertisement.link_type === "external" && advertisement.target_url && !isIOSPurchaseLink(advertisement.target_url) && (
                   <a
                     href={advertisement.target_url}
                     target="_blank"

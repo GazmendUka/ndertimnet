@@ -4,6 +4,7 @@ import { ContentRulesConsent } from "../components/ContentRules";
 import React, { useState } from "react";
 import { LegalLink } from "../components/LegalLinks";
 import api from "../api/axios";
+import { isIOSApp } from "../platform/iosAccess";
 import { Link, useNavigate } from "react-router-dom";
 import { AlertCircle, ArrowLeft, Eye, EyeOff, Loader2, Mail } from "lucide-react";
 
@@ -74,7 +75,7 @@ export default function RegisterCustomer() {
             className="h-10 w-auto"
           />
           <Link
-            to="/register"
+            to={isIOSApp() ? "/login" : "/register"}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-3 text-sm font-semibold text-[#5f6f66] hover:bg-[#f7f4ee]"
           >
             <ArrowLeft size={18} />

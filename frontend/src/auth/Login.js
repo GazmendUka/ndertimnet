@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useAuth } from "./AuthContext";
+import { isIOSApp } from "../platform/iosAccess";
 import { readGuestProject } from "../utils/guestProject";
 import { useNavigate, Link } from "react-router-dom";
 import {
@@ -266,10 +267,10 @@ const Login = () => {
               <p className="text-center text-sm text-slate-600">
                 Nuk keni llogari?{" "}
                 <Link
-                  to="/register"
+                  to={isIOSApp() ? "/register/customer" : "/register"}
                   className="font-semibold text-blue-700 hover:text-blue-900 hover:underline"
                 >
-                  Regjistrohu
+                  {isIOSApp() ? "Regjistrohu si klient" : "Regjistrohu"}
                 </Link>
               </p>
             </div>
