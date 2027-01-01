@@ -1,6 +1,7 @@
 // src/routes/PublicRoutes.jsx
 
 import { Navigate, Route, useParams } from "react-router-dom";
+import { isIOSApp } from "../platform/iosAccess";
 import PricingPage from "../pages/PricingPage";
 import AboutPage from "../pages/about";
 import StartProject from "../pages/jobrequests/StartProject";
@@ -56,7 +57,8 @@ export default function PublicRoutes() {
 
         {/* CORE */}
         <Route path="/" element={<AuthRedirect />} />
-        <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/pricing" element={isIOSApp() ? <Navigate to="/" replace /> : <PricingPage />} />
+        {isIOSApp() && <Route path="/pricing/*" element={<Navigate to="/" replace />} />}
         <Route path="/about" element={<AboutPage />} />
         <Route path="/diaspora" element={<Diaspora />} />
         <Route path="/nis-projektin" element={<StartProject />} />
@@ -108,8 +110,9 @@ export default function PublicRoutes() {
         }
       />
 
-      <Route path="/register" element={<RegisterChoice />} />
-      <Route path="/register/company" element={<RegisterCompany />} />
+      <Route path="/register" element={isIOSApp() ? <Navigate to="/register/customer" replace /> : <RegisterChoice />} />
+      <Route path="/register/company" element={isIOSApp() ? <Navigate to="/login" replace /> : <RegisterCompany />} />
+      {isIOSApp() && <Route path="/register/company/*" element={<Navigate to="/login" replace />} />}
       <Route path="/register/customer" element={<RegisterCustomer />} />
       <Route path="/register/success" element={<RegisterSuccess />} />
 

@@ -1,3 +1,4 @@
+import { companyEntryPath, companyEntryLabel, isIOSApp } from "../platform/iosAccess";
 // ===========================================
 // src/pages/AboutPage.jsx
 // Ndertimnet – About Page (V3 SEO + Premium)
@@ -195,10 +196,10 @@ export default function AboutPage() {
                   </Link>
 
                   <Link
-                    to="/register/company"
+                    to={companyEntryPath()}
                     className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50"
                   >
-                    Regjistro kompaninë
+                    {companyEntryLabel()}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -732,9 +733,7 @@ export default function AboutPage() {
                     Gati për të filluar?
                   </h2>
                   <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-300">
-                    Nëse je klient, publiko projektin tënd dhe merr oferta. Nëse
-                    je kompani, krijo prezencën tënde dhe lidhu me mundësi të
-                    reja biznesi. Nëse ke ende pyetje ose mendime shiqo faqën {" "}
+                    {isIOSApp() ? "Nëse je klient, publiko projektin tënd dhe merr oferta. Kompanitë me llogari ekzistuese mund të kyçen dhe të menaxhojnë kërkesat dhe ofertat." : "Nëse je klient, publiko projektin tënd dhe merr oferta. Nëse je kompani, krijo prezencën tënde dhe lidhu me mundësi të reja biznesi."} Nëse ke ende pyetje ose mendime shiqo faqën {" "}
                     <Link
                       to="/contact"
                       className="font-medium underline hover:no-underline"
@@ -754,10 +753,10 @@ export default function AboutPage() {
                   </Link>
 
                   <Link
-                    to="/register/company"
+                    to={companyEntryPath()}
                     className="inline-flex items-center justify-center rounded-2xl border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/15"
                   >
-                    Regjistro kompaninë
+                    {companyEntryLabel()}
                   </Link>
                 </div>
               </div>
