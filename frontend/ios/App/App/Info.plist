@@ -45,6 +45,8 @@
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Ndërtimnet përdor Face ID vetëm kur zgjidhni hyrjen biometrike në llogarinë tuaj.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Ndërtimnet përdor kamerën kur zgjidhni të fotografoni materiale për projekte, profile ose vlerësime.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
