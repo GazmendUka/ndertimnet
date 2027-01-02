@@ -1,6 +1,7 @@
 import axios from "axios";
 import { isIOSPurchaseRequest } from "../platform/iosAccess";
 import { API_BASE_URL } from "../config/api";
+import { rotateBiometricSession, clearBiometricSession } from "../auth/biometricSession";
 import { getSession, isCurrentSession, saveRenewedSession, clearSession } from "../auth/session";
 import { CONTENT_RULES_EVENT, hasAcceptedContentRules, isContentWrite } from "../auth/contentRules";
 
@@ -20,6 +21,10 @@ async function renew(session) {
     if (typeof data?.access !== "string" || !data.access || typeof data?.refresh !== "string" || !data.refresh) {
       throw new Error("Incomplete session renewal response");
     }
+    if (session.biometricID) {
+      try { await rotateBiometricSession(session.biometricID, data.refresh); }
+      catch { await clearBiometricSession(session.biometricID).catch(() => undefined); }
+    }
     if (!saveRenewedSession(session, data)) throw sessionChanged();
     return data.access;
   } catch (error) {
@@ -28,6 +33,8 @@ async function renew(session) {
     if (latest.refresh !== session.refresh || latest.access !== session.access) return latest.access;
     // Outages/timeouts/rate limits do not prove that the session is invalid.
     if (error.response?.status === 401 && getSession()?.refresh === session.refresh) {
+      if (session.biometricID) await clearBiometricSession(session.biometricID).catch(() => undefined);
+      if (!isCurrentSession(session)) throw sessionChanged();
       clearSession(session);
       window.location.assign("/login");
     }
@@ -85,6 +92,8 @@ api.interceptors.response.use(response => {
   if (!session || !isCurrentSession(session)) throw sessionChanged();
   if (request._retry || !session.refresh) {
     if (getSession()?.access !== session.access) throw sessionChanged();
+    if (session.biometricID) await clearBiometricSession(session.biometricID).catch(() => undefined);
+    if (!isCurrentSession(session)) throw sessionChanged();
     clearSession(session);
     window.location.assign("/login");
     throw error;
