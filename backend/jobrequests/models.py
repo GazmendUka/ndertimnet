@@ -3,7 +3,7 @@
 from datetime import timedelta
 
 from django.conf import settings
-from django.db import models
+from django.db import models, transaction
 from django.utils import timezone
 
 from accounts.models import Company
@@ -209,9 +209,21 @@ class JobRequest(models.Model):
             self.expires_at = timezone.now() + timedelta(days=40)
         super().save(*args, **kwargs)
 
+    @transaction.atomic
     def apply_moderation(self, new_status, moderator=None, note=""):
         if new_status not in dict(self.MODERATION_STATUS_CHOICES):
             raise ValueError("Invalid moderation status")
+
+        # Serialize first publication across the admin's bulk and single-job
+        # approval paths. Moderation history remains after edits/reapproval,
+        # whereas published_at may be cleared when the customer edits a job.
+        previous = type(self).objects.select_for_update().get(pk=self.pk)
+        first_publication = (
+            new_status == self.MODERATION_APPROVED
+            and previous.moderation_status != self.MODERATION_APPROVED
+            and previous.published_at is None
+            and not previous.moderation_events.filter(status=self.MODERATION_APPROVED).exists()
+        )
 
         if new_status == self.MODERATION_APPROVED:
             from payments.models import PlatformCharge, PaymentStatus
@@ -248,6 +260,12 @@ class JobRequest(models.Model):
             note=self.moderation_note,
             moderator=moderator,
         )
+        if first_publication:
+            from .notifications import notify_matching_companies
+            # No push on drafts, pending requests, failed payment, or rolled
+            # back moderation. Re-read state and recipient eligibility only
+            # after commit; the recorded approval event deduplicates reapproval.
+            transaction.on_commit(lambda job_id=self.pk: notify_matching_companies(job_id), robust=True)
         return self
 
     def soft_delete(self):
