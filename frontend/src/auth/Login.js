@@ -1,7 +1,10 @@
 // frontend/src/auth/Login.js
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useAuth } from "./AuthContext";
+import { biometricStatus, supportsBiometricSession } from "./biometricSession";
+import { getSession } from "./session";
+import toast from "react-hot-toast";
 import { readGuestProject } from "../utils/guestProject";
 import { useNavigate, Link } from "react-router-dom";
 import {
@@ -18,7 +21,7 @@ const logoSrc = "/ndertimnet-logo-full-width/ndertimnet-logo-search-transparent.
 const darkLogoSrc = "/ndertimnet-logo-full-width/ndertimnet-logo-search-white.png";
 
 const Login = () => {
-  const { login } = useAuth();
+  const { login, loginWithBiometrics } = useAuth();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
@@ -27,6 +30,27 @@ const Login = () => {
   const [remember, setRemember] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [biometrics, setBiometrics] = useState({ available: false, enrolled: false });
+  const [enableBiometrics, setEnableBiometrics] = useState(false);
+  useEffect(() => {
+    if (!supportsBiometricSession()) return undefined;
+    let active = true;
+    biometricStatus().then(value => { if (active) setBiometrics(value); });
+    return () => { active = false; };
+  }, []);
+
+  const completeLogin = user => navigate(user.role === "customer" && readGuestProject() ? "/nis-projektin" : "/");
+  const handleBiometricLogin = async () => {
+    if (loading) return;
+    setError(""); setLoading(true);
+    try {
+      const user = await loginWithBiometrics();
+      if (user) completeLogin(user);
+    } catch {
+      setError("Hyrja biometrike nuk u krye. Provoni përsëri ose përdorni fjalëkalimin.");
+      setBiometrics(await biometricStatus());
+    } finally { setLoading(false); }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -45,14 +69,17 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const user = await login(normalizedEmail, password, remember);
+      const user = await login(normalizedEmail, password, remember, enableBiometrics);
 
       if (!user) {
         setError("Email ose fjalëkalim i pasaktë.");
         return;
       }
 
-      navigate(user.role === "customer" && readGuestProject() ? "/nis-projektin" : "/");
+      if (enableBiometrics && !getSession()?.biometricID) {
+        toast.error("Hyrja u krye, por hyrja biometrike nuk u aktivizua.");
+      }
+      completeLogin(user);
     } catch (err) {
       setError(
         err?.response?.data?.message ||
@@ -229,8 +256,8 @@ const Login = () => {
                 <label className="inline-flex items-center gap-2 text-sm text-slate-700">
                   <input
                     type="checkbox"
-                    checked={remember}
-                    disabled={loading}
+                    checked={remember && !enableBiometrics}
+                    disabled={loading || enableBiometrics}
                     onChange={(e) => setRemember(e.target.checked)}
                     className="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900 disabled:cursor-not-allowed disabled:opacity-60"
                   />
@@ -244,6 +271,15 @@ const Login = () => {
                   Keni harruar fjalëkalimin?
                 </Link>
               </div>
+
+              {biometrics.available && (
+                <label className="flex items-start gap-2 text-sm text-slate-700">
+                  <input type="checkbox" checked={enableBiometrics} disabled={loading}
+                    onChange={event => setEnableBiometrics(event.target.checked)}
+                    className="mt-1 h-4 w-4 rounded border-slate-300" />
+                  <span>Aktivizo hyrjen me {biometrics.kind || "biometri"} në këtë pajisje</span>
+                </label>
+              )}
 
               <button
                 type="submit"
@@ -261,6 +297,12 @@ const Login = () => {
                 {loading ? "Duke u kyçur..." : "Hyni"}
               </button>
             </form>
+            {biometrics.enrolled && (
+              <button type="button" disabled={loading} onClick={handleBiometricLogin}
+                className="mt-3 inline-flex w-full items-center justify-center rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-900">
+                Hyni me {biometrics.kind || "biometri"}
+              </button>
+            )}
 
             <div className="mt-8 border-t border-slate-200 pt-6">
               <p className="text-center text-sm text-slate-600">

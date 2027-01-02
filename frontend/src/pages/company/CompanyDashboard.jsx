@@ -3,6 +3,8 @@
 // FINAL – OFFER-DRIVEN DASHBOARD (RELEASE READY)
 // ===========================================
 
+import { Capacitor } from "@capacitor/core";
+import { NativeCompanyDashboard } from "../../components/dashboard/NativeDashboard";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -18,6 +20,10 @@ export default function CompanyDashboard() {
   const { user, isCompany, access } = useAuth();
 
   const [company, setCompany] = useState(null);
+  const [profileLoading, setProfileLoading] = useState(true);
+  const [profileError, setProfileError] = useState(false);
+  const [profileRetry, setProfileRetry] = useState(0);
+  const [offersError, setOffersError] = useState(false);
 
   // ⚠️ leads = OFFERS (namnet behålls för minimal diff)
   const [leads, setLeads] = useState([]);
@@ -30,6 +36,7 @@ export default function CompanyDashboard() {
     if (!access) return;
 
     let alive = true;
+    setProfileLoading(true); setProfileError(false); setCompany(null);
 
     async function fetchCompany() {
       try {
@@ -39,9 +46,9 @@ export default function CompanyDashboard() {
         setCompany(res.data?.data || res.data || null);
       } catch (err) {
         console.error("Error loading company profile:", err);
-        if (alive) setCompany(null);
+        if (alive) { setCompany(null); setProfileError(true); }
       } finally {
-        if (!alive) return;
+        if (alive) setProfileLoading(false);
       }
     }
 
@@ -50,7 +57,7 @@ export default function CompanyDashboard() {
     return () => {
       alive = false;
     };
-  }, [access]);
+  }, [access, profileRetry]);
 
   // ============================================================
   // PROFILE STEP (soft gating)
@@ -79,6 +86,7 @@ export default function CompanyDashboard() {
       }
 
       setLoading(true);
+      setOffersError(false);
 
       try {
         const res = await api.get("/offers/mine/");
@@ -88,7 +96,7 @@ export default function CompanyDashboard() {
         setLeads(list);
       } catch (err) {
         console.error("Error loading offers:", err);
-        if (alive) setLeads([]);
+        if (alive) { setLeads([]); setOffersError(true); }
       } finally {
         if (!alive) return;
         setLoading(false);
@@ -143,6 +151,12 @@ export default function CompanyDashboard() {
   // ============================================================
   // UI
   // ============================================================
+  if (Capacitor.isNativePlatform()) return <NativeCompanyDashboard key={user.id} user={user} company={company} access={access} stats={stats} loading={loading || profileLoading || !canAccessMarketplace || offersError} profileLoading={profileLoading} profileError={profileError} retryProfile={() => setProfileRetry(n => n + 1)}>
+    <CompanyOfferAllowance />
+    <div className="grid grid-cols-2 gap-2"><Stat label="Të fituara" value={stats.won} icon={<CheckCircle2 size={18}/>} /><Stat label="Të humbura" value={stats.lost} icon={<XCircle size={18}/>} /></div>
+    {company && <div className="space-y-2"><Link to={`/companies/${company.id}`} className="premium-btn btn-light">Shiko profilin publik</Link><CompanyRatingSummary summary={company.rating_summary}/><CompanyReviews companyId={company.id} initialLimit={3} emptyMessage="Ende nuk ka vlerësime."/></div>}
+    <LatestOffers offers={leads} loading={loading}/><OfferInsights offers={leads}/>
+  </NativeCompanyDashboard>;
   return (
     <div className="premium-container">
 

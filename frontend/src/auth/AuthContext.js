@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useState, useEffect, useRef } f
 import api from "../api/axios";
 import { resetOfferIntroduction } from "../components/payments/offerIntroductionSession";
 import { deactivateCurrentPushDevice } from "../services/notificationService";
+import { supportsBiometricSession, enrollBiometricSession, unlockBiometricSession, rotateBiometricSession, clearBiometricSession } from "./biometricSession";
 import { getSession, isCurrentSession, clearSession, startSession, SESSION_EVENT } from "./session";
 
 const AuthContext = createContext();
@@ -57,6 +58,9 @@ export const AuthProvider = ({ children }) => {
     await deactivateCurrentPushDevice().catch(() => undefined);
     if (session && !isCurrentSession(session)) return;
     if (!session && getSession()) return;
+    if (supportsBiometricSession()) await clearBiometricSession(session?.biometricID).catch(() => undefined);
+    if (session && !isCurrentSession(session)) return;
+    if (!session && getSession()) return;
     clearStorage(session);
     setUser(null);
     setAccess(null);
@@ -94,6 +98,8 @@ export const AuthProvider = ({ children }) => {
       console.warn("fetchCurrentUser failed:", status);
 
       if (status === 401 && isCurrentSession(session)) {
+        if (session?.biometricID) await clearBiometricSession(session.biometricID).catch(() => undefined);
+        if (!isCurrentSession(session)) throw err;
         clearStorage(session);
         setUser(null);
       }
@@ -136,7 +142,7 @@ export const AuthProvider = ({ children }) => {
   // 🔑 LOGIN
   // ============================================================
 
-  const login = async (email, password, rememberMe = true) => {
+  const login = async (email, password, rememberMe = true, enableBiometrics = false) => {
     setLoading(true);
 
     try {
@@ -152,7 +158,15 @@ export const AuthProvider = ({ children }) => {
 
       resetOfferIntroduction();
       const data = res.data?.data || res.data;
-      const session = startSession(data, rememberMe);
+      let biometricID = null;
+      if (supportsBiometricSession()) {
+        // A successful different password login cannot leave a previous vault accessible.
+        await clearBiometricSession();
+        if (enableBiometrics) {
+          try { biometricID = await enrollBiometricSession(data.refresh); } catch { biometricID = null; }
+        }
+      }
+      const session = startSession(data, enableBiometrics ? false : rememberMe, biometricID);
 
       setAccess(data.access);
       setRefresh(data.refresh);
@@ -171,6 +185,40 @@ export const AuthProvider = ({ children }) => {
     } finally {
       setLoading(false);
     }
+  };
+
+  // Biometric access is explicitly initiated from the login screen. Read a
+  // protected refresh token only after biometric verification, rotate it with
+  // the existing server endpoint, and trust only /accounts/me for role/status.
+  const loginWithBiometrics = async () => {
+    if (getSession()) throw new Error("Dilni nga llogaria aktuale përpara se të vazhdoni.");
+    setLoading(true);
+    let id;
+    try {
+      const unlocked = await unlockBiometricSession();
+      id = unlocked.id;
+      if (getSession() || !id || !unlocked.refresh) throw new Error("Hyrja nuk mund të verifikohet.");
+      const { data } = await api.post("token/refresh/", { refresh: unlocked.refresh },
+        { skipAuth: true, skipErrorLog: true, timeout: 20000 });
+      if (getSession()) throw new Error("Llogaria është ndryshuar.");
+      if (!data?.access || !data?.refresh) throw new Error("Hyrja nuk mund të verifikohet.");
+      await rotateBiometricSession(id, data.refresh);
+      if (getSession()) throw new Error("Llogaria është ndryshuar.");
+      resetOfferIntroduction();
+      const session = startSession(data, false, id);
+      setAccess(data.access);
+      setRefresh(data.refresh);
+      try { return await fetchCurrentUser(); }
+      catch (err) {
+        if (isCurrentSession(session)) setAuthError(true);
+        throw err;
+      }
+    } catch (err) {
+      // Invalid/expired authorization requires a normal password login.
+      // Cancellation or network outages must not destroy the protected token.
+      if (id && err?.response?.status === 401) await clearBiometricSession(id).catch(() => undefined);
+      throw err;
+    } finally { setLoading(false); }
   };
 
   // ============================================================
@@ -248,6 +296,7 @@ export const AuthProvider = ({ children }) => {
 
         // actions
         login,
+        loginWithBiometrics,
         logout,
         fetchCurrentUser,
         refreshMe,
