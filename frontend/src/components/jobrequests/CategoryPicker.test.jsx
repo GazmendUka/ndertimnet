@@ -6,8 +6,10 @@ test('categories group specialties and offer accessible broad choices', () => {
   const select=jest.fn();
   render(<CategoryPicker categories={categories} value='10' onChange={select} />);
   expect(screen.getByRole('button',{name:/Renovim/})).toHaveAttribute('aria-pressed','true');
-  fireEvent.click(screen.getByRole('button',{name:/Nuk jam i sigurt/}));
-  expect(select).toHaveBeenCalledWith('unsure');
+  expect(screen.queryByRole('button',{name:/Nuk jam i sigurt/})).not.toBeInTheDocument();
+  expect(screen.queryByRole('button',{name:/Punime të ndryshme/})).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button',{name:/Renovim/}));
+  expect(select).toHaveBeenCalledWith('10');
   expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
 });
 
@@ -21,4 +23,20 @@ test('specific service is optional and transport needs no subcategory', () => {
   expect(onChange).toHaveBeenCalledWith('1');
   rerender(<OptionalSpeciality professions={professions} category="20" value="" onChange={onChange} />);
   expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+});
+
+const mainCategories = [
+  {id: 10, name: 'Ndërtim dhe renovim'},
+  {id: 20, name: 'Pastrim dhe mirëmbajtje'},
+  {id: 30, name: 'Kopsht dhe ambient i jashtëm'},
+  {id: 40, name: 'Shpërngulje dhe transport'},
+];
+test.each(['mixed','unsure'])('legacy %s is visible as historical text, not a selectable category', mode => {
+  const onChange = jest.fn();
+  render(<CategoryPicker categories={mainCategories} value={mode} onChange={onChange}/>);
+  expect(screen.getAllByRole('button')).toHaveLength(4);
+  expect(screen.getByRole('status')).toHaveTextContent('Zgjedhja e mëparshme');
+  expect(screen.getAllByRole('button').every(b=>b.getAttribute('aria-pressed')==='false')).toBe(true);
+  fireEvent.click(screen.getByRole('button',{name:mainCategories[0].name}));
+  expect(onChange).toHaveBeenCalledWith('10');
 });

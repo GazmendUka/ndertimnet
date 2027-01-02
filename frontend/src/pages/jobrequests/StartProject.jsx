@@ -31,6 +31,9 @@ export default function StartProject() {
       .catch(() => { if (active) setLookupError(true); });
     return () => { active = false; };
   }, [retry]);
+  const categoryOptions = projectCategories(professions);
+  const selectedCategory = project.category_mode || project.industry || professions.find(p => String(p.id) === project.profession)?.industry_detail?.id || "";
+  const hasMainCategory = categoryOptions.some(c => String(c.id) === String(selectedCategory));
   function change(e) {
     const next = { ...project, [e.target.name]: e.target.value };
     setProject(next);
@@ -42,7 +45,7 @@ export default function StartProject() {
     if (saveCopy && !formRef.current?.reportValidity()) return;
     setError("");
     if (user?.role === "company") { setError("Ky hap kërkon një llogari klienti."); return; }
-    if (!project.profession && !project.industry && !project.category_mode) { setError("Zgjidhni një kategori ose “Nuk jam i sigurt”."); return; }
+    if (!hasMainCategory) { setError("Zgjidhni një kategori kryesore."); return; }
     const pending = saveCopy ? { ...project, id: crypto.randomUUID() } : project;
     if (!saveGuestProject(pending) && (!user || saveCopy)) { setError("Aktivizoni ruajtjen e shfletuesit për të mbajtur projektin gjatë regjistrimit."); return; }
     if (saveCopy) setProject(pending);
@@ -102,11 +105,11 @@ export default function StartProject() {
       <label className="block">Titulli<input required minLength={5} maxLength={255} name="title" value={project.title} onChange={change} className="block border rounded-lg p-3 w-full" /></label>
       <label className="block">Përshkrimi<textarea required minLength={20} maxLength={10000} rows={6} name="description" value={project.description} onChange={change} className="block border rounded-lg p-3 w-full" /></label>
       <label className="block">Qyteti<select required name="city" value={project.city} onChange={change} className="block border rounded-lg p-3 w-full"><option value="">Zgjidhni qytetin</option>{cities.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
-      <CategoryPicker categories={projectCategories(professions)} value={project.category_mode || project.industry || professions.find(p => String(p.id) === project.profession)?.industry_detail?.id || ""} onChange={value => {
-        const next = { ...project, profession: "", industry: /^\d+$/.test(value) ? value : "", category_mode: /^\d+$/.test(value) ? "" : value };
+      <CategoryPicker categories={categoryOptions} value={selectedCategory} onChange={value => {
+        const next = { ...project, profession: "", industry: value, category_mode: "" };
         setProject(next); saveGuestProject(next);
       }} disabled={lookupError} />
-      <OptionalSpeciality professions={professions} category={project.category_mode || project.industry || professions.find(p => String(p.id) === project.profession)?.industry_detail?.id || ""} value={project.profession} disabled={lookupError || busy} onChange={value => {
+      <OptionalSpeciality professions={professions} category={selectedCategory} value={project.profession} disabled={lookupError || busy} onChange={value => {
         const next = { ...project, profession: value }; setProject(next); saveGuestProject(next);
       }} />
       <button disabled={busy} className="premium-btn btn-dark">{busy ? "Duke ruajtur…" : user ? "Ruaj dhe vazhdo projektin" : "Krijo llogari dhe vazhdo"}</button>
