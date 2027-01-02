@@ -1,5 +1,7 @@
 // src/pages/customer/CustomerDashboard.jsx
 
+import { Capacitor } from "@capacitor/core";
+import { NativeCustomerDashboard } from "../../components/dashboard/NativeDashboard";
 import React, { useEffect, useState } from "react";
 import api from "../../api/axios";
 import { useAuth } from "../../auth/AuthContext";
@@ -74,6 +76,7 @@ export default function CustomerDashboard() {
   // ============================================================
   // UI
   // ============================================================
+  if (Capacitor.isNativePlatform()) return <NativeCustomerDashboard user={user} stats={stats} latestJobs={latestJobs} loading={loading} error={error} retry={() => setRetry(value => value + 1)} />;
   return (
     <div className="min-h-screen">
       <div className="premium-container">

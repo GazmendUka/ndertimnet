@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import api from "../api/axios";
@@ -29,6 +29,7 @@ test("an existing company session reaches its real dashboard, profile and offers
     <Route path="/company/*" element={<CompanyRoutes />} />
   </Routes></MemoryRouter>);
   expect(await screen.findByRole("heading", {name: /Synthetic Existing Company/})).toBeInTheDocument();
+  fireEvent.click(screen.getByText("Më shumë statistika dhe vlerësime"));
   expect(await screen.findByText("Synthetic renovation")).toBeInTheDocument();
   expect(await screen.findByText("4 nga 5 të mbetura")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Shiko profilin publik" })).toHaveAttribute("href", "/companies/5");
