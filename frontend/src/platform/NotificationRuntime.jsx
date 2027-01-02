@@ -39,7 +39,7 @@ export default function NotificationRuntime() {
           FirebaseMessaging.createChannel({
             id: "updates",
             name: "Përditësimet",
-            description: "Oferta dhe përditësime të pagesave",
+            description: "Kërkesa, oferta dhe përditësime të pagesave",
             importance: 3,
             vibration: true,
           }),
