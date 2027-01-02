@@ -68,6 +68,9 @@ class LaunchJourneyTests(BillingFixture, APITestCase):
 
     @patch('jobrequests.views._send_new_job_review_notification_safely')
     def test_publish_free_and_paid_offers_accept_amend_complete(self, notifications):
+        from taxonomy.models import Industry
+        self.profession.industry = Industry.objects.get(slug='ndertim-dhe-renovim')
+        self.profession.save(update_fields=['industry'])
         self.customer.first_name='Test';self.customer.last_name='Customer';self.customer.save()
         Customer.objects.create(user=self.customer,phone='+38344123456',address='Test street',consent_job_publish=True)
         self.client.force_authenticate(self.customer)

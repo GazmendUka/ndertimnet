@@ -19,7 +19,7 @@ afterAll(() => { global.crypto = originalCrypto; });
 beforeEach(() => {
   jest.resetAllMocks(); sessionStorage.clear(); saveGuestProject(project);
   useAuth.mockReturnValue({user:null});
-  api.get.mockImplementation(url=>Promise.resolve({data:url.includes("cities")?[{id:1,name:"Test city"}]:[{id:2,name:"Renovation"}]}));
+  api.get.mockImplementation(url=>Promise.resolve({data:url.includes("cities")?[{id:1,name:"Test city"}]:[{id:2,name:"Renovation",industry_detail:{id:10,name:"Ndërtim dhe renovim"}}]}));
 });
 function show() {
   return render(<MemoryRouter initialEntries={["/nis-projektin"]}><Routes>
@@ -115,13 +115,19 @@ test("company accounts cannot import customer drafts", async () => {
   expect(await screen.findByRole("alert")).toHaveTextContent("llogari klienti");
   expect(api.post).not.toHaveBeenCalled();
 });
-test('uncertain category imports without requiring a specialty', async () => {
-  saveGuestProject({...project,profession:'',industry:'',category_mode:''});
+test.each(['mixed','unsure'])('guest draft with historic %s requires a category, without deleting content', async mode => {
+  saveGuestProject({...project,profession:'',industry:'',category_mode:mode});
   useAuth.mockReturnValue({user:{role:'customer'}});
-  api.post.mockResolvedValue({data:{...serverDraft,profession:null,industry:null,category_mode:'unsure'}});
+  api.post.mockResolvedValue({data:{...serverDraft,profession:null,industry:10,category_mode:''}});
   show(); await screen.findByText('Test city');
-  fireEvent.click(screen.getByRole('button',{name:/Nuk jam i sigurt/}));
+  expect(screen.getByRole('status')).toHaveTextContent('Zgjedhja e mëparshme');
+  expect(screen.queryByRole('button',{name:/Nuk jam i sigurt/})).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button',{name:'Ruaj dhe vazhdo projektin'}));
+  expect(await screen.findByRole('alert')).toHaveTextContent('Zgjidhni një kategori kryesore');
+  expect(api.post).not.toHaveBeenCalled();
+  expect(readGuestProject()).toMatchObject({id:project.id,description:project.description,category_mode:mode});
+  fireEvent.click(screen.getByRole('button',{name:'Ndërtim dhe renovim'}));
   fireEvent.click(screen.getByRole('button',{name:'Ruaj dhe vazhdo projektin'}));
   await screen.findByText('Continue draft');
-  expect(api.post.mock.calls[0][1]).toMatchObject({profession:null,industry:null,category_mode:'unsure'});
+  expect(api.post.mock.calls[0][1]).toMatchObject({profession:null,industry:10,category_mode:''});
 });

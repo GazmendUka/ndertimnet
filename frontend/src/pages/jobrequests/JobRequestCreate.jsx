@@ -144,7 +144,8 @@ export default function JobRequestCreate() {
     Boolean(contactCity);
   const selectedCategory = formData.category_mode || formData.industry || selectedProfession?.industry_detail?.id || "";
   const categoryOptions = projectCategories(professions);
-  const isStep2Valid = formData.title.trim().length >= 5 && Boolean(selectedCategory);
+  const hasMainCategory = categoryOptions.some(c => String(c.id) === String(selectedCategory));
+  const isStep2Valid = formData.title.trim().length >= 5 && hasMainCategory;
   const isStep3Valid = formData.description.trim().length >= 20;
   const isStep4Valid =
     formData.address.trim().length > 0 &&
@@ -564,6 +565,14 @@ export default function JobRequestCreate() {
       return;
     } 
 
+    // Older drafts can resume directly in later steps. Keep their contents, but
+    // require an explicit current category before turning them into a new job.
+    if (!hasMainCategory) {
+      setError("Zgjidhni një kategori kryesore përpara publikimit.");
+      setCurrentStep(2);
+      return;
+    }
+
     setSubmitting(true);
     setError("");
 
@@ -585,6 +594,12 @@ export default function JobRequestCreate() {
 
       if (isEmailNotVerifiedError(err)) {
         toast.error("Verifikoni email-in tuaj për ta dërguar kërkesën.");
+        return;
+      }
+
+      if (err.response?.data?.code === "main_category_required" || err.response?.data?.code?.[0] === "main_category_required") {
+        setError("Zgjidhni një kategori kryesore përpara publikimit.");
+        setCurrentStep(2);
         return;
       }
 
@@ -768,7 +783,7 @@ export default function JobRequestCreate() {
 
       <div className="border-t border-gray-200/80 pt-6 !mt-6">
         <CategoryPicker categories={categoryOptions} value={selectedCategory} disabled={saving || submitting || lookupsLoading} onChange={value => {
-          setFormData(prev => ({ ...prev, profession: null, industry: /^\d+$/.test(value) ? Number(value) : null, category_mode: /^\d+$/.test(value) ? "" : value }));
+          setFormData(prev => ({ ...prev, profession: null, industry: Number(value), category_mode: "" }));
         }} />
         <OptionalSpeciality professions={professions} category={selectedCategory} value={formData.profession} disabled={saving || submitting || lookupsLoading} onChange={value => setFormData(prev => ({ ...prev, profession: value ? Number(value) : null }))} />
       </div>

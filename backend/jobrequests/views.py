@@ -31,6 +31,7 @@ from .serializers import (
     JobRequestListSerializer,
     JobRequestSerializer,
     JobRequestUpdateSerializer,
+    required_main_category,
 )
 
 
@@ -238,6 +239,7 @@ class JobRequestDraftViewSet(ActiveAccountGuardMixin, viewsets.ModelViewSet):
             draft = type(draft).objects.select_for_update().get(pk=draft.pk)
             if draft.is_submitted:
                 return Response({"detail": "Ky draft është tashmë i dorëzuar."}, status=400)
+            industry = required_main_category(draft.industry, draft.profession, draft.category_mode)
             job = JobRequest.objects.create(
                 customer=customer,
                 title=draft.title,
@@ -245,8 +247,8 @@ class JobRequestDraftViewSet(ActiveAccountGuardMixin, viewsets.ModelViewSet):
                 budget=draft.budget,
                 city=draft.city,
                 profession=draft.profession,
-                industry=draft.industry,
-                category_mode=draft.category_mode,
+                industry=industry,
+                category_mode="",
                 address=resolved_address,
                 postal_code=draft.postal_code,
                 is_active=False,
