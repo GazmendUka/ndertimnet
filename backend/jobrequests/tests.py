@@ -7,6 +7,7 @@ from rest_framework.test import APITestCase, APIRequestFactory
 
 from accounts.models import Company, Customer
 from locations.models import City
+from taxonomy.models import Industry
 
 from .models import JobRequest, JobRequestDraft, JobRequestModerationEvent
 from .views import JobRequestViewSet
@@ -54,6 +55,7 @@ class JobRequestModerationTests(APITestCase):
             title="Bathroom renovation",
             description="A complete bathroom renovation is needed.",
             city=self.city,
+            industry=Industry.objects.get(slug="ndertim-dhe-renovim"),
             address="Test address 1",
             current_step=5,
         )

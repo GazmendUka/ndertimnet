@@ -17,10 +17,12 @@ beforeEach(()=>{
 });
 test('category is chosen in step two and persists without a specialty',async()=>{
  render(<MemoryRouter><JobRequestCreate/></MemoryRouter>);
- const unsure=await screen.findByRole('button',{name:/Nuk jam i sigurt/});
- fireEvent.click(unsure);
+ const broad=await screen.findByRole('button',{name:'Renovim'});
+ expect(screen.queryByRole('button',{name:/Nuk jam i sigurt/})).not.toBeInTheDocument();
+ expect(screen.queryByRole('button',{name:/Punime të ndryshme/})).not.toBeInTheDocument();
+ fireEvent.click(broad);
  fireEvent.click(screen.getByRole('button',{name:'Vazhdo'}));
- await waitFor(()=>expect(drafts.updateDraft).toHaveBeenCalledWith(1,expect.objectContaining({industry:null,profession:null,category_mode:'unsure',current_step:3})));
+ await waitFor(()=>expect(drafts.updateDraft).toHaveBeenCalledWith(1,expect.objectContaining({industry:10,profession:null,category_mode:'',current_step:3})));
 });
 test('step four only asks for location, not category or specialty',async()=>{
  drafts.createDraft.mockResolvedValue({id:1,current_step:4,title:'Renovim shtepie',city:1,address:'Test',postal_code:'10000',industry:10});
@@ -28,4 +30,27 @@ test('step four only asks for location, not category or specialty',async()=>{
  await screen.findByText('Hapi 4 nga 5');
  expect(screen.queryByText('Specialiteti *')).not.toBeInTheDocument();
  expect(screen.queryByText('Kategoria kryesore *')).not.toBeInTheDocument();
+});
+
+test.each(['mixed','unsure'])('legacy %s cannot progress until the customer explicitly selects a new category', async mode=>{
+ drafts.createDraft.mockResolvedValue({id:1,current_step:2,title:'Renovim shtepie',industry:null,profession:null,category_mode:mode});
+ render(<MemoryRouter><JobRequestCreate/></MemoryRouter>);
+ expect(await screen.findByRole('status')).toHaveTextContent('Zgjedhja e mëparshme');
+ expect(screen.getByRole('button',{name:'Vazhdo'})).toBeDisabled();
+ fireEvent.click(screen.getByRole('button',{name:'Renovim'}));
+ fireEvent.click(screen.getByRole('button',{name:'Vazhdo'}));
+ await waitFor(()=>expect(drafts.updateDraft).toHaveBeenCalledWith(1,expect.objectContaining({industry:10,category_mode:'',current_step:3})));
+});
+test('legacy draft resumed at review goes back to category without submitting', async () => {
+ api.get.mockImplementation(url=>Promise.resolve({data:url.includes('professions')?[{id:2,name:'Lyerje',industry_detail:{id:10,name:'Renovim'}}]:url.includes('cities')?[{id:1,name:'Prishtina'}]:{data:{first_name:'Test',last_name:'Customer',email:'local@example.test',email_verified:true,phone:'123456789',address:'Test street',postal_code:'10000',city:1}}}));
+ drafts.createDraft.mockResolvedValue({id:1,current_step:5,title:'Renovim shtepie',description:'Dua te rinovoj dhomen e ndenjes.',industry:null,profession:null,category_mode:'unsure',city:1,address:'Test street',postal_code:'10000'});
+ render(<MemoryRouter><JobRequestCreate/></MemoryRouter>);
+ await screen.findByText('Hapi 5 nga 5');
+ const consent = screen.getAllByRole('checkbox');
+ consent.forEach(c=>fireEvent.click(c));
+ fireEvent.click(screen.getByRole('button',{name:'Dërgo për shqyrtim'}));
+ expect(await screen.findByText('Hapi 2 nga 5')).toBeInTheDocument();
+ expect(screen.getByRole('status')).toHaveTextContent('Zgjedhja e mëparshme');
+ expect(screen.getByRole('button',{name:'Vazhdo'})).toBeDisabled();
+ expect(drafts.updateDraft).not.toHaveBeenCalled();
 });
