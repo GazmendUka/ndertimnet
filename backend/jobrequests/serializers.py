@@ -1,3 +1,4 @@
+from django.utils import timezone
 from rest_framework import serializers
 from .models import JobRequest, JobRequestAudit, JobRequestDraft, JobRequestModerationEvent
 from accounts.serializers import BasicCustomerSerializer, CompanySerializer
@@ -6,6 +7,18 @@ from locations.serializers import CitySerializer
 from taxonomy.serializers import ProfessionSerializer, IndustryBriefSerializer
 from locations.models import City
 from taxonomy.models import Profession, Industry
+
+
+def required_main_category(industry, profession, mode):
+    """Resolve older specialty-only clients, but require a real active category for new jobs."""
+    category = industry or (profession.industry if profession else None)
+    if (mode or not category or not category.is_active
+            or (profession and (not profession.is_active or profession.industry_id != category.pk))):
+        raise serializers.ValidationError({
+            'detail': 'Zgjidhni një kategori kryesore përpara publikimit.',
+            'code': 'main_category_required',
+        })
+    return category
 
 
 def validate_category_selection(attrs, instance=None):
@@ -179,7 +192,10 @@ class JobRequestListSerializer(serializers.ModelSerializer):
 
 class JobRequestSerializer(serializers.ModelSerializer):
     def validate(self, attrs):
-        return validate_category_selection(attrs, self.instance)
+        attrs = validate_category_selection(attrs, self.instance)
+        if self.instance is None:
+            attrs['industry'] = required_main_category(attrs.get('industry'), attrs.get('profession'), attrs.get('category_mode', ''))
+        return attrs
 
     industry = serializers.PrimaryKeyRelatedField(queryset=Industry.objects.filter(is_active=True), required=False, allow_null=True)
     customer = serializers.SerializerMethodField()
@@ -455,10 +471,10 @@ class JobRequestSerializer(serializers.ModelSerializer):
 
         # Autofill
         if not validated_data.get("address"):
-            validated_data["address"] = customer_profile.address
+            validated_data["address"] = customer_profile.address or ""
 
         if not validated_data.get("postal_code"):
-            validated_data["postal_code"] = customer_profile.postal_code
+            validated_data["postal_code"] = customer_profile.postal_code or ""
 
         if "city" not in validated_data and customer_profile.city:
             validated_data["city"] = customer_profile.city
@@ -542,7 +558,16 @@ class JobRequestUpdateSerializer(serializers.ModelSerializer):
     industry = serializers.PrimaryKeyRelatedField(queryset=Industry.objects.filter(is_active=True), required=False, allow_null=True)
 
     def validate(self, attrs):
-        return validate_category_selection(attrs, self.instance)
+        attrs = validate_category_selection(attrs, self.instance)
+        instance = self.instance
+        if instance and any(k in attrs for k in ('industry', 'profession', 'category_mode')):
+            previous = (instance.industry, instance.profession, instance.category_mode)
+            proposed = (attrs.get('industry', previous[0]), attrs.get('profession', previous[1]), attrs.get('category_mode', previous[2]))
+            # Unchanged historic classifications can survive unrelated edits, but
+            # an updated classification cannot introduce a new ambiguous value.
+            if proposed != previous:
+                attrs['industry'] = required_main_category(*proposed)
+        return attrs
 
     title = serializers.CharField(required=False, allow_blank=False)
     description = serializers.CharField(required=False, allow_blank=True)

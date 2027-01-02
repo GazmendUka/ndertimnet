@@ -53,7 +53,7 @@ beforeEach(() => {
   jest.resetAllMocks();
   sessionStorage.clear();
   useAuth.mockReturnValue({ user: null });
-  api.get.mockImplementation(url => Promise.resolve({ data: url.includes("cities") ? [{ id: 1, name: "Prishtinë" }] : [] }));
+  api.get.mockImplementation(url => Promise.resolve({ data: url.includes("cities") ? [{ id: 1, name: "Prishtinë" }] : [{ id: 2, name: "Çati, fasadë dhe izolim", industry_detail: { id: 10, name: "Ndërtim dhe renovim" } }] }));
 });
 
 function show(path) {
@@ -102,9 +102,9 @@ test.each(["/cati", "/elektricist"])("%s lets an anonymous visitor fill a real d
   fireEvent.change(screen.getByLabelText("Titulli"), { target: { value: "Projekt testimi" } });
   fireEvent.change(screen.getByLabelText("Përshkrimi"), { target: { value: "Përshkrim i detajuar i projektit për testim." } });
   fireEvent.change(screen.getByLabelText("Qyteti"), { target: { value: "1" } });
-  fireEvent.click(screen.getByRole("button", { name: "Nuk jam i sigurt" }));
+  fireEvent.click(screen.getByRole("button", { name: "Ndërtim dhe renovim" }));
   fireEvent.click(screen.getByRole("button", { name: "Krijo llogari dhe vazhdo" }));
   expect(await screen.findByRole("heading", { name: "Regjistrimi i klientit" })).toBeInTheDocument();
-  expect(readGuestProject()).toMatchObject({ title: "Projekt testimi", city: "1", category_mode: "unsure" });
+  expect(readGuestProject()).toMatchObject({ title: "Projekt testimi", city: "1", industry: "10", category_mode: "" });
   expect(api.post).not.toHaveBeenCalled();
 });

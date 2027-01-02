@@ -1,6 +1,7 @@
 // frontend/src/components/jobrequests/JobRequestForm.jsx
 
 import React, { useEffect, useMemo, useState } from "react";
+import { categoryLabel } from "./CategoryPicker";
 
 export default function JobRequestForm({
   mode = "create",
@@ -17,6 +18,7 @@ export default function JobRequestForm({
   const [categoryMode, setCategoryMode] = useState("");
 
   const [error, setError] = useState(null);
+  const hasPreservedLegacyCategory = mode === "edit" && ["mixed", "unsure"].includes(categoryMode) && categoryMode === initialData?.category_mode;
   const industries = useMemo(() => {
     const byId = new Map();
 
@@ -73,7 +75,7 @@ export default function JobRequestForm({
       return;
     }
 
-    if (!industry && !categoryMode) {
+    if (!industries.some(item => String(item.id) === industry) && !hasPreservedLegacyCategory) {
       setError("Kategoria kryesore është e detyrueshme.");
       return;
     }
@@ -150,9 +152,8 @@ export default function JobRequestForm({
           value={categoryMode || industry}
           onChange={(e) => {
             const value = e.target.value;
-            const mode = ["mixed", "unsure"].includes(value) ? value : "";
-            setCategoryMode(mode);
-            setIndustry(mode ? "" : value);
+            setCategoryMode("");
+            setIndustry(value);
             setProfession("");
           }}
           className="premium-input"
@@ -164,9 +165,9 @@ export default function JobRequestForm({
               {item.name}
             </option>
           ))}
-          <option value="mixed">Punime të ndryshme</option>
-          <option value="unsure">Nuk jam i sigurt</option>
+          {hasPreservedLegacyCategory && <option value={categoryMode} disabled>{categoryLabel(categoryMode, industries)} (zgjedhja e mëparshme)</option>}
         </select>
+        {hasPreservedLegacyCategory && <p className="mt-2 text-sm text-gray-600">Zgjedhja e mëparshme ruhet nëse nuk e ndryshoni. Mund të zgjidhni një kategori kryesore.</p>}
       </div>
 
       {/* Profession */}

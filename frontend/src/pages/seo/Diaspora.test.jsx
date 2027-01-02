@@ -26,7 +26,7 @@ beforeEach(() => {
   useAuth.mockReturnValue({ user: null });
   api.get.mockImplementation(url => Promise.resolve({ data: url.includes("cities")
     ? [{ id: 10, name: "Pejë" }, { id: 20, name: "Gjilan" }]
-    : url.includes("professions") ? [] : null }));
+    : url.includes("professions") ? [{ id: 2, name: "Mirëmbajtje prone dhe riparime të vogla", industry_detail: { id: 10, name: "Pastrim dhe mirëmbajtje" } }] : null }));
 });
 test("a website visitor can find diaspora, read honest service scope, then open a Kosovo project draft and reach registration without posting", async () => {
   render(<MemoryRouter><Routes>
@@ -47,10 +47,10 @@ test("a website visitor can find diaspora, read honest service scope, then open 
   fireEvent.change(screen.getByLabelText("Titulli"), { target: { value: "Projekt testimi" } });
   fireEvent.change(screen.getByLabelText("Përshkrimi"), { target: { value: "Mirëmbajtje e një prone në Kosovë." } });
   fireEvent.change(screen.getByLabelText("Qyteti"), { target: { value: "20" } });
-  fireEvent.click(screen.getByRole("button", { name: "Nuk jam i sigurt" }));
+  fireEvent.click(screen.getByRole("button", { name: "Pastrim dhe mirëmbajtje" }));
   fireEvent.click(screen.getByRole("button", { name: "Krijo llogari dhe vazhdo" }));
   expect(await screen.findByRole("heading", { name: "Regjistrimi i klientit" })).toBeInTheDocument();
-  expect(readGuestProject()).toMatchObject({ city: "20", category_mode: "unsure" });
+  expect(readGuestProject()).toMatchObject({ city: "20", industry: "10", category_mode: "" });
   expect(api.post).not.toHaveBeenCalled();
 });
 
