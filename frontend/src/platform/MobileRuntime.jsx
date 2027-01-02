@@ -7,6 +7,7 @@ import { Network } from "@capacitor/network";
 import { SplashScreen } from "@capacitor/splash-screen";
 import { StatusBar, Style } from "@capacitor/status-bar";
 import { openExternalUrl } from "./mobile";
+import { appDestination, isIOSApp, isIOSPurchaseLink } from "./iosAccess";
 
 const APP_HOSTS = new Set([
   "ndertimnet.com",
@@ -61,15 +62,25 @@ export default function MobileRuntime() {
         })
       );
 
-      listeners.push(
-        await CapacitorApp.addListener("appUrlOpen", async ({ url }) => {
-          const path = getInternalPath(url);
-          if (!path) return;
+      const handleIncomingUrl = async ({ url } = {}) => {
+        if (disposed || !url) return;
+        const path = getInternalPath(url);
+        if (!path) return;
+        await Browser.close().catch(() => undefined);
+        if (!disposed) navigate(appDestination(path));
+      };
+      listeners.push(await CapacitorApp.addListener("appUrlOpen", handleIncomingUrl));
 
-          await Browser.close().catch(() => undefined);
-          navigate(path);
-        })
-      );
+      if (isIOSApp()) {
+        // Cold-start universal links must pass the same commerce restrictions.
+        if (typeof CapacitorApp.getLaunchUrl === "function") {
+          const launch = await CapacitorApp.getLaunchUrl().catch(() => null);
+          if (launch?.url) await handleIncomingUrl(launch);
+        }
+        listeners.push(await CapacitorApp.addListener("appStateChange", ({ isActive }) => {
+          if (isActive) window.dispatchEvent(new Event("ndertimnet:account-refresh"));
+        }));
+      }
 
       if (Capacitor.getPlatform() === "android") {
         listeners.push(
@@ -92,11 +103,19 @@ export default function MobileRuntime() {
       openExternalUrl(link.href).catch(() => undefined);
     };
 
+    const blockPurchaseLink = (event) => {
+      const link = event.target.closest?.("a[href]");
+      if (!link || !isIOSPurchaseLink(link.href)) return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    document.addEventListener("click", blockPurchaseLink, true);
     document.addEventListener("click", handleExternalLink);
     register().catch(() => SplashScreen.hide().catch(() => undefined));
 
     return () => {
       disposed = true;
+      document.removeEventListener("click", blockPurchaseLink, true);
       document.removeEventListener("click", handleExternalLink);
       listeners.forEach((listener) => listener.remove());
     };
