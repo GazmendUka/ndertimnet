@@ -18,7 +18,7 @@ const categoryRows = [
 ];
 
 export default function NotificationSettings() {
-  const { access } = useAuth();
+  const { access, user } = useAuth();
   const [preferences, setPreferences] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState("");
@@ -79,6 +79,9 @@ export default function NotificationSettings() {
   }
 
   const enabled = Boolean(preferences?.push_enabled && preferences?.active_devices > 0);
+  const rows = categoryRows.map(row => row.key === "offer_updates" && user?.role === "company"
+    ? { ...row, label: "Kërkesat dhe ofertat", description: "Kërkesa të reja në kategoritë dhe zonat tuaja, si dhe përditësime për ofertat." }
+    : row);
 
   return (
     <div className="premium-container max-w-2xl">
@@ -113,7 +116,7 @@ export default function NotificationSettings() {
         </div>
 
         <div className="mt-4 divide-y divide-gray-100 rounded-2xl border border-gray-200 bg-white">
-          {categoryRows.map(({ key, label, description, icon: Icon }) => (
+          {rows.map(({ key, label, description, icon: Icon }) => (
             <div key={key} className="flex items-center justify-between gap-4 p-5">
               <div className="flex min-w-0 items-center gap-3">
                 <Icon className="shrink-0 text-gray-500" size={20} />
