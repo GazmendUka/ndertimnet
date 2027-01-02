@@ -5,7 +5,8 @@ import { Capacitor } from "@capacitor/core";
 import Sidebar from "./Sidebar";
 import MobileNav from "./MobileNav";
 import { LegalLink } from "../LegalLinks";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Bell } from "lucide-react";
+import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../auth/AuthContext";
 
 import CompanyOnboardingBanner from "../company/CompanyOnboardingBanner";
@@ -20,6 +21,8 @@ export default function Layout() {
   const dropdownButtonRef = useRef(null);
   const navigate = useNavigate();
   const isNativeApp = Capacitor.isNativePlatform();
+  const { pathname } = useLocation();
+  const nativeDashboard = isNativeApp && ["/customer", "/company"].includes(pathname.replace(/\/$/, ""));
 
   // 🔒 Close dropdown when clicking outside
   useEffect(() => {
@@ -63,7 +66,10 @@ export default function Layout() {
       <div className="flex min-w-0 flex-1 flex-col">
 
         {/* TOPBAR */}
-        <header
+        {nativeDashboard ? <header className="premium-header sticky top-0 z-20 flex min-h-[58px] items-center justify-between px-4 py-2">
+          <span className="text-2xl font-bold tracking-tight text-[#17643f]">ndertimnet</span>
+          <Link className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-[#17643f] focus-visible:outline focus-visible:outline-[#17643f]" to={isCompany ? "/company/notifications" : "/customer/notifications"} aria-label="Njoftimet"><Bell size={24}/></Link>
+        </header> : <header
           className="
             premium-header sticky top-0 z-20
             min-h-[68px] px-4 sm:px-6 md:px-10 py-3
@@ -217,7 +223,7 @@ export default function Layout() {
 
           </div>
 
-        </header>
+        </header>}
 
         {/* PAGE CONTENT */}
         <main className="min-w-0 flex-1 overflow-x-hidden px-4 pt-4 pb-32 sm:px-6 sm:pt-6 md:px-10 lg:pb-10">
